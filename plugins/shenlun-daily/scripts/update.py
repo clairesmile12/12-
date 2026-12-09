@@ -20,6 +20,7 @@ TOPICS = [
     ("法治建设／规范履职", "分论点或对策段", ("法治思维", "依法履职", "行政执法", "法律法规", "依法治理", "权责")),
 ]
 CASE_ANALYSES = (
+    (("上塘街道", "科学臻选", "科技小院"), "高校有技术、乡村有需求，两边缺的是把技术试到生产现场的渠道。杭州上塘街道依托“科学臻选”平台，把科研院所、科技小院、生产基地和产业链企业接到一起，通过技术路演、产品品鉴和展销，让基地和企业更容易找到能落地的成果。后续还要看技术有没有进入生产环节、农户采用后有没有降本增收。只统计办了多少场活动，回答不了技术到底有没有帮上农户。"),
     (("河南", "票根经济", "联动机制"), "一次演出带来的客流，散场后很快就会离开。河南提出建立票根联动机制，把看演出、看比赛同周边餐饮、住宿和景区串联起来。这里值得借鉴的是把原本分散的消费选择放进同一条出行路线，让观众更容易安排下一站。判断联动有没有用，可以看实际核销、观众停留时间和周边商户的新增消费。"),
     (("硬化", "权属", "邻里", "调解"), "入户道路硬化既涉及通行便利，也可能引发对土地权属的担忧。基层调解可以把问题拆成两步：先核清通行和土地使用的边界，再协商施工范围、费用和后期维护。双方知道各自的权利和责任，才有条件把口头协调变成可执行的约定。"),
     (("家门口", "远程", "就医"), "群众在家门口就医，难处往往在于基层能检查，却未必能及时找到上级专家判读。远程协作可以把初诊和必要检查留在基层，由上级医院提供诊断支持，并为确需转诊的患者安排后续服务。评价这项做法时，可以分别看检查是否重复、诊断等待多久、转诊能否衔接。"),
@@ -27,7 +28,8 @@ CASE_ANALYSES = (
 )
 
 HOSTS = {"paper.people.com.cn", "www.banyuetan.org", "banyuetan.org",
-         "opinion.people.com.cn", "politics.people.com.cn"}
+         "opinion.people.com.cn", "politics.people.com.cn",
+         "www.gov.cn", "www.moa.gov.cn", "xccys.moa.gov.cn"}
 
 def fetch(url):
     try:
@@ -54,6 +56,8 @@ def links(page, kind):
         match = (
             kind == "paper" and host == "paper.people.com.cn" and "/content_" in path
             or kind == "people" and host in {"opinion.people.com.cn", "politics.people.com.cn"} and re.search(r"/n1/\d{4}/\d{4}/", path)
+            or kind == "gov" and host == "www.gov.cn" and re.search(r"/\d{6}/content_\d+\.htm$", path)
+            or kind == "moa" and host in {"www.moa.gov.cn", "xccys.moa.gov.cn"} and re.search(r"/\d{6}/t\d{8}_\d+\.htm$", path)
             or kind == "half" and host in {"www.banyuetan.org", "banyuetan.org"} and re.search(r"/\d{6}/[^/]+\.html$", path)
         )
         if match and label and url not in result:
@@ -82,12 +86,16 @@ def article(url):
         publisher = "半月谈"
         if not re.search(r"来源\s*[：:]\s*半月谈|半月谈记者", soup.get_text(" ", strip=True)):
             return None
+    elif host == "www.gov.cn":
+        publisher = "中国政府网"
+    elif host in {"www.moa.gov.cn", "xccys.moa.gov.cn"}:
+        publisher = "农业农村部官网"
     else:
         publisher = "人民日报"
         if host != "paper.people.com.cn" and not re.search(r"来源\s*[：:]\s*(?:《\s*)?人民日报", soup.get_text(" ", strip=True)):
             return None
-    title = soup.select_one("h1")
-    selectors = ("#ozoom",) if host == "paper.people.com.cn" else ("#rwb_zw", ".rm_txt_con", ".article-content", "#articleContent")
+    title = soup.select_one("h1, .article_title")
+    selectors = ("#ozoom",) if host == "paper.people.com.cn" else ("#UCAP-CONTENT", ".TRS_Editor", "#rwb_zw", ".rm_txt_con", ".article-content", "#articleContent")
     body = next((node for selector in selectors if (node := soup.select_one(selector))), None)
     if title is None or body is None:
         return None
@@ -109,28 +117,55 @@ def article(url):
         return None
     return (publisher, published, title.get_text(" ", strip=True), url, topic, terms[:3], quote, paragraph)
 
-def collect(history):
+def collect(history, recent):
     sources = [
         ("https://opinion.people.com.cn/", "people"),
         ("https://www.banyuetan.org/byt/jinritan/index.html", "half"),
-        ("https://www.banyuetan.org/", "half"),
+        ("https://www.gov.cn/zhengce/", "gov"),
+        ("https://xccys.moa.gov.cn/gzdt/", "moa"),
     ]
-    for offset in range(3):
-        day = TODAY - timedelta(days=offset)
-        sources.extend((f"https://paper.people.com.cn/rmrb/pc/layout/{day:%Y%m/%d}/node_{page}.html", "paper")
-                       for page in ("05", "11", "14"))
-    seen, used_topics = set(), set()
-    for url, kind in sources[3:] + sources[:3]:
-        for link in links(url, kind)[:8]:
+    day = TODAY
+    sources.extend((f"https://paper.people.com.cn/rmrb/pc/layout/{day:%Y%m/%d}/node_{page}.html", "paper")
+                   for page in ("05", "11", "14"))
+    yesterday = TODAY - timedelta(days=1)
+    sources.append((f"https://paper.people.com.cn/rmrb/pc/layout/{yesterday:%Y%m/%d}/node_05.html", "paper"))
+    seen, titles, candidates = set(), set(), []
+    queues = [links(url, kind)[:5] for url, kind in sources]
+    for offset in range(5):
+        for queue in queues:
+            if offset >= len(queue):
+                continue
+            link = queue[offset]
             if link in seen or link in history:
                 continue
             seen.add(link)
             item = article(link)
-            if item and item[4][0] not in used_topics:
-                used_topics.add(item[4][0])
-                yield item
-                if len(used_topics) == 2:
-                    return
+            if not item or item[2] in history or item[2] in titles:
+                continue
+            media, published, title, url, topic, terms, quote, paragraph = item
+            quote = "" if quote and quote in history else quote
+            paragraph = "" if paragraph and paragraph in history else paragraph
+            if quote or paragraph:
+                titles.add(title)
+                candidates.append((media, published, title, url, topic, terms, quote, paragraph))
+        if len(candidates) >= 8:
+            break
+
+    used, wording = set(), set()
+    while candidates and len(used) < 2:
+        item = min(candidates, key=lambda row: (
+            recent.count(row[4][0].split("／")[0]),
+            not bool(row[7]),
+            any(chosen[0] == row[0] for chosen in used),
+            -row[1].toordinal(),
+        ))
+        candidates.remove(item)
+        group = item[4][0].split("／")[0]
+        if any(chosen[1] == group for chosen in used) or wording.intersection(filter(None, item[6:])):
+            continue
+        used.add((item[0], group))
+        wording.update(filter(None, item[6:]))
+        yield item
 
 def render(item):
     media, published, title, url, (topic, placement, _), terms, quote, paragraph = item
@@ -158,9 +193,11 @@ def main():
     target = archive / f"{TODAY}.md"
     if target.exists():
         return
-    existing = sorted(archive.glob("*.md"), reverse=True)[:30]
+    existing = sorted(archive.glob("*.md"), reverse=True)
     history = "\n".join(path.read_text(encoding="utf-8") for path in existing)
-    items = list(collect(history))
+    recent_text = "\n".join(path.read_text(encoding="utf-8") for path in existing[:7])
+    recent = [heading.split("／")[0] for heading in re.findall(r"^## (.+)$", recent_text, re.MULTILINE)]
+    items = list(collect(history, recent))
     lines = [f"# 申论合集（每日更新） · {TODAY}", ""]
     for item in items:
         lines.extend(render(item))
