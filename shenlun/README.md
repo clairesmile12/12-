@@ -29,6 +29,12 @@
 
 [GitHub runner 出口 IP 说明](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#ip-addresses)
 
+## iPhone 每日锁屏
+
+每天的网页部署会从最新一份有素材的归档生成竖版锁屏。打开 [每日锁屏数据](https://clairesmile12.github.io/12-/shenlun/wallpaper/latest.json) 可以找到图片地址和当期全文。
+
+iPhone 快捷指令可获取上面的 JSON，读取 `date` 和 `image`。只有 `date` 等于用 `yyyy-MM-dd` 格式化的当天日期时，才下载 `image` 并用「设定墙纸照片」应用到锁定屏幕。每天设一个晚于归档时间的定时自动化，并选择「立即运行」。如当天未生成新图，保留已有锁屏。
+
 ## 每日归档
 
 - [2026-12-09](daily/2026-12-09.md)

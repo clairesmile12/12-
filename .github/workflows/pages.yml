@@ -32,6 +32,12 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Generate the daily lock screen
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          python3 -m pip install Pillow==11.3.0
+          python3 plugins/shenlun-daily/scripts/render_wallpaper.py
       - name: Render the Shenlun archive
         run: |
           python3 -m pip install Markdown==3.8.2
