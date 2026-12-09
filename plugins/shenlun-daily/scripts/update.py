@@ -11,21 +11,21 @@ from bs4 import BeautifulSoup
 ROOT = Path("shenlun")
 TODAY = datetime.now(ZoneInfo("Asia/Shanghai")).date()
 TOPICS = [
-    ("经济发展／提振消费", "对策段", ("提振消费", "扩大内需", "消费场景", "场景供给", "消费链条", "跟踪问效"),
-     "提振消费可以从消费链条上的具体堵点入手。商圈和景区可联动推出赛事、餐饮和文旅活动，便利居民组合消费。政策实施后，可以跟踪客流能否转化为持续消费，并据此调整支持措施。"),
-    ("基层治理／矛盾化解", "对策段", ("基层治理", "矛盾化解", "协商议事", "网格化", "调解", "群众诉求"),
-     "基层干部可以通过走访和议事收集群众诉求，对高频问题明确办理责任，并向当事人反馈进展。把发现问题、协调处理和结果反馈连起来，能让群众知道问题由谁处理、处理到哪一步。"),
-    ("民生保障／公共服务", "对策段", ("公共服务", "民生保障", "社会救助", "养老服务", "便民服务", "群众需求"),
-     "优化公共服务，可以先梳理群众反复跑、办不成的事项，再调整办理流程，保留线下帮办渠道。评价服务成效时，可以同时看办结时间和群众是否解决了实际困难。"),
-    ("乡村振兴／产业发展", "分论点或对策段", ("乡村振兴", "特色产业", "农民增收", "联农带农", "产业链", "合作社"),
-     "发展乡村产业，可以从当地已有的产品和技能出发，解决加工、销售环节的瓶颈，再通过订单合作和岗位培训带动农户参与。产业发展的成效，还要看相关收益能否持续惠及农户。"),
-    ("生态保护／绿色发展", "分论点或对策段", ("绿色发展", "生态保护", "节能降碳", "循环利用", "污染治理", "生态修复"),
-     "推进绿色发展，可以先摸清治理对象和污染来源，按轻重缓急安排整治，同时明确日常巡查与维护责任。把短期治理和后续管护结合起来，才能巩固治理成果。"),
-    ("数字治理／服务提效", "对策段", ("数字治理", "数字化", "数据共享", "政务服务", "一网通办", "信息孤岛"),
-     "推进数字治理，可以优先打通高频事项涉及的数据和流程，减少群众重复填写和提交材料。线下窗口仍可提供帮办服务，让办事便利惠及不同群体。"),
-    ("法治建设／规范履职", "分论点或对策段", ("法治思维", "依法履职", "行政执法", "法律法规", "依法治理", "权责"),
-     "依法履职要落实到每一次决策和办理中。基层干部可以先明确权责和适用规则，再向群众说明依据与办理程序，并记录关键处理环节，让结果可查询、可核对。"),
+    ("经济发展／提振消费", "对策段", ("提振消费", "扩大内需", "消费场景", "场景供给", "消费链条", "跟踪问效")),
+    ("基层治理／矛盾化解", "对策段", ("基层治理", "矛盾化解", "协商议事", "网格化", "调解", "群众诉求")),
+    ("民生保障／公共服务", "对策段", ("公共服务", "民生保障", "社会救助", "养老服务", "便民服务", "群众需求")),
+    ("乡村振兴／产业发展", "分论点或对策段", ("乡村振兴", "特色产业", "农民增收", "联农带农", "产业链", "合作社")),
+    ("生态保护／绿色发展", "分论点或对策段", ("绿色发展", "生态保护", "节能降碳", "循环利用", "污染治理", "生态修复")),
+    ("数字治理／服务提效", "对策段", ("数字治理", "数字化", "数据共享", "政务服务", "一网通办", "信息孤岛")),
+    ("法治建设／规范履职", "分论点或对策段", ("法治思维", "依法履职", "行政执法", "法律法规", "依法治理", "权责")),
 ]
+CASE_ANALYSES = (
+    (("河南", "票根经济", "联动机制"), "一次演出带来的客流，散场后很快就会离开。河南提出建立票根联动机制，把看演出、看比赛同周边餐饮、住宿和景区串联起来。这里值得借鉴的是把原本分散的消费选择放进同一条出行路线，让观众更容易安排下一站。判断联动有没有用，可以看实际核销、观众停留时间和周边商户的新增消费。"),
+    (("硬化", "权属", "邻里", "调解"), "入户道路硬化既涉及通行便利，也可能引发对土地权属的担忧。基层调解可以把问题拆成两步：先核清通行和土地使用的边界，再协商施工范围、费用和后期维护。双方知道各自的权利和责任，才有条件把口头协调变成可执行的约定。"),
+    (("家门口", "远程", "就医"), "群众在家门口就医，难处往往在于基层能检查，却未必能及时找到上级专家判读。远程协作可以把初诊和必要检查留在基层，由上级医院提供诊断支持，并为确需转诊的患者安排后续服务。评价这项做法时，可以分别看检查是否重复、诊断等待多久、转诊能否衔接。"),
+    (("老旧小区", "加装电梯", "低楼层"), "老旧小区加装电梯时，高楼层居民更看重通行便利，低楼层居民可能更在意采光、噪声和费用。协商时可以先公开设计方案和影响评估，再按楼层受益程度讨论费用分担，并约定后续维护。这样讨论的焦点就从赞不赞成加装，具体到不同居民的合理顾虑如何解决。"),
+)
+
 HOSTS = {"paper.people.com.cn", "www.banyuetan.org", "banyuetan.org",
          "opinion.people.com.cn", "politics.people.com.cn"}
 
@@ -99,12 +99,15 @@ def article(url):
     terms = [word for word in topic[2] if word in combined]
     if len(terms) < 2:
         return None
-    sentences = (sentence.strip("　 ") for p in paragraphs for sentence in re.split(r"[。！？；，：]", p))
-    quote = max((s for s in sentences if 10 <= len(s) <= 25 and any(term in s for term in terms)),
+    sentences = (sentence.strip() for p in paragraphs
+                 for sentence in re.findall(r"(?:^|(?<=[。！？]))[^。！？]+[。！？]", p))
+    quote = max((s for s in sentences if 10 <= len(s) <= 32 and any(term in s for term in terms)),
                 key=lambda s: sum(term in s for term in terms), default="")
-    if not quote:
+    paragraph = next((analysis for keys, analysis in CASE_ANALYSES
+                      if all(key in combined for key in keys)), "")
+    if not quote and not paragraph:
         return None
-    return (publisher, published, title.get_text(" ", strip=True), url, topic, terms[:3], quote)
+    return (publisher, published, title.get_text(" ", strip=True), url, topic, terms[:3], quote, paragraph)
 
 def collect(history):
     sources = [
@@ -130,14 +133,15 @@ def collect(history):
                     return
 
 def render(item):
-    media, published, title, url, (topic, placement, _, paragraph), terms, quote = item
+    media, published, title, url, (topic, placement, _), terms, quote, paragraph = item
     escaped_title = title.replace("[", "［").replace("]", "］")
     return [
         f"## {topic}",
         "",
         f"- **好词**　{'、'.join(terms)}。适用话题：{topic}；位置：{placement}。",
-        f"- **原文短句**　“{quote}” 适用话题：{topic}；位置：{placement}。",
-        f"- **申论示范段（按主题编写）**　{paragraph} 适用话题：{topic}；位置：{placement}。",
+        *([f"- **完整原文佳句**　“{quote}” 适用话题：{topic}；位置：{placement}。"] if quote else []),
+        *([f"- **申论论证段（基于原文案例改写）**　{paragraph} 适用话题：{topic}；位置：{placement}。"]
+          if paragraph else []),
         "",
         "### 题型练习（自拟）",
         "",
