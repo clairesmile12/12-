@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/shenlun-daily.yml'
-      - 'plugins/shenlun-daily/scripts/update.py'
+      - 'shenlun/scripts/update.py'
 permissions:
   contents: write
 concurrency: shenlun-daily
@@ -20,10 +20,10 @@ jobs:
       - name: Install HTML parser
         run: python3 -m pip install beautifulsoup4==4.13.4
       - name: Check collector syntax
-        run: python3 -m py_compile plugins/shenlun-daily/scripts/update.py
+        run: python3 -m py_compile shenlun/scripts/update.py
       - name: Verify practical excerpt filter
         run: |
-          PYTHONPATH=plugins/shenlun-daily/scripts python3 - <<'PY'
+          PYTHONPATH=shenlun/scripts python3 - <<'PY'
           from update import evidence_score
           assert evidence_score("久久为功，凝聚合力，持续激发活力。") == 0
           assert evidence_score("社区组织志愿者清理主干道积雪。") >= 4
@@ -37,8 +37,8 @@ jobs:
           for attempt in 1 2 3; do
             git fetch --depth=1 origin main
             git switch --detach FETCH_HEAD
-            python3 plugins/shenlun-daily/scripts/update.py --date "$archive_date"
-            git add shenlun/
+            python3 shenlun/scripts/update.py --date "$archive_date"
+            git add -- shenlun/daily/ shenlun/README.md
             if git diff --cached --quiet; then
               echo 'Current date is already archived.'
               exit 0

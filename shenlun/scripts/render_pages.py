@@ -2,7 +2,6 @@ from collections import defaultdict
 from hashlib import sha256
 from html import escape
 from pathlib import Path
-import json
 import re
 
 from markdown import markdown
@@ -53,13 +52,7 @@ def main():
         for day, heading, content in entries:
             blocks.append(f'<article><h2>{escape(heading)}</h2><a href="../daily/{day}.html">{day}</a>{render(content)}</article>')
         (theme_dir / filename).write_text(page(theme + " · 申论合集", "".join(blocks), "../"), encoding="utf-8")
-    wallpaper = ROOT / "wallpaper" / "latest.json"
-    download = ""
-    if wallpaper.exists():
-        date = json.loads(wallpaper.read_text(encoding="utf-8"))["date"]
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-            download = f'<p><a href="wallpaper/{date}.jpg">查看最新锁屏壁纸 · {date}</a></p>'
-    home = (f"<h1>{TITLE}</h1>{download}<h2>按主题看素材</h2><ul>{''.join(topic_links)}</ul>"
+    home = (f"<h1>{TITLE}</h1><h2>按主题看素材</h2><ul>{''.join(topic_links)}</ul>"
             f"<h2>按日期看更新</h2><ul>{''.join(dates)}</ul>")
     (ROOT / "index.html").write_text(page(TITLE, home, "../"), encoding="utf-8")
 
