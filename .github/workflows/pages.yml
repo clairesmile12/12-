@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
   workflow_run:
     workflows: ['申论合集（每日更新）']
     types: [completed]
