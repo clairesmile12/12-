@@ -1,0 +1,30 @@
+name: 申论合集（每日更新）
+on:
+  schedule:
+    - cron: '7 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/shenlun-daily.yml'
+      - 'plugins/shenlun-daily/scripts/update.py'
+permissions:
+  contents: write
+concurrency: shenlun-daily
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install HTML parser
+        run: python3 -m pip install beautifulsoup4==4.13.4
+      - name: Collect and archive
+        run: python3 plugins/shenlun-daily/scripts/update.py
+      - name: Save archive to main
+        run: |
+          git add shenlun/
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '更新申论每日摘抄'
+          git pull --rebase origin main
+          git push origin HEAD:main
