@@ -21,10 +21,14 @@ jobs:
         run: python3 -m pip install beautifulsoup4==4.13.4
       - name: Collect and save archive
         run: |
+          archive_date=$(TZ=Asia/Shanghai date +%F)
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            archive_date=$(TZ=Asia/Shanghai date -d yesterday +%F)
+          fi
           for attempt in 1 2 3; do
             git fetch --depth=1 origin main
             git switch --detach FETCH_HEAD
-            python3 plugins/shenlun-daily/scripts/update.py
+            python3 plugins/shenlun-daily/scripts/update.py --date "$archive_date"
             git add shenlun/
             if git diff --cached --quiet; then
               echo 'Current date is already archived.'

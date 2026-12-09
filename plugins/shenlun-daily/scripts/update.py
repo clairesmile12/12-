@@ -1,3 +1,4 @@
+import argparse
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -10,6 +11,8 @@ from bs4 import BeautifulSoup
 ROOT = Path("shenlun")
 TODAY = datetime.now(ZoneInfo("Asia/Shanghai")).date()
 TOPICS = [
+    ("经济发展／提振消费", "对策段", ("提振消费", "扩大内需", "消费场景", "场景供给", "消费链条", "跟踪问效"),
+     "提振消费可以从消费链条上的具体堵点入手。商圈和景区可联动推出赛事、餐饮和文旅活动，便利居民组合消费。政策实施后，可以跟踪客流能否转化为持续消费，并据此调整支持措施。"),
     ("基层治理／矛盾化解", "对策段", ("基层治理", "矛盾化解", "协商议事", "网格化", "调解", "群众诉求"),
      "基层干部可以通过走访和议事收集群众诉求，对高频问题明确办理责任，并向当事人反馈进展。把发现问题、协调处理和结果反馈连起来，能让群众知道问题由谁处理、处理到哪一步。"),
     ("民生保障／公共服务", "对策段", ("公共服务", "民生保障", "社会救助", "养老服务", "便民服务", "群众需求"),
@@ -84,7 +87,8 @@ def article(url):
         if host != "paper.people.com.cn" and not re.search(r"来源\s*[：:]\s*(?:《\s*)?人民日报", soup.get_text(" ", strip=True)):
             return None
     title = soup.select_one("h1")
-    body = soup.select_one("#ozoom, #rwb_zw, #articleContent, #content, .article-content, .rm_txt_con")
+    selectors = ("#ozoom",) if host == "paper.people.com.cn" else ("#rwb_zw", ".rm_txt_con", ".article-content", "#articleContent")
+    body = next((node for selector in selectors if (node := soup.select_one(selector))), None)
     if title is None or body is None:
         return None
     paragraphs = [element.get_text("", strip=True) for element in body.select("p")]
@@ -95,7 +99,7 @@ def article(url):
     terms = [word for word in topic[2] if word in combined]
     if len(terms) < 2:
         return None
-    sentences = (sentence.strip("　 ") for p in paragraphs for sentence in re.findall(r"[^。！？；]+[。！？]", p))
+    sentences = (sentence.strip("　 ") for p in paragraphs for sentence in re.split(r"[。！？；，：]", p))
     quote = max((s for s in sentences if 10 <= len(s) <= 25 and any(term in s for term in terms)),
                 key=lambda s: sum(term in s for term in terms), default="")
     if not quote:
@@ -111,9 +115,9 @@ def collect(history):
     for offset in range(3):
         day = TODAY - timedelta(days=offset)
         sources.extend((f"https://paper.people.com.cn/rmrb/pc/layout/{day:%Y%m/%d}/node_{page}.html", "paper")
-                       for page in ("05", "11"))
+                       for page in ("05", "11", "14"))
     seen, used_topics = set(), set()
-    for url, kind in sources:
+    for url, kind in sources[3:] + sources[:3]:
         for link in links(url, kind)[:8]:
             if link in seen or link in history:
                 continue
@@ -160,4 +164,7 @@ def main():
     index.write_text(header + "## 每日归档\n\n" + "\n".join(entries) + "\n", encoding="utf-8")
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--date", type=date.fromisoformat, default=TODAY)
+    TODAY = parser.parse_args().date
     main()
