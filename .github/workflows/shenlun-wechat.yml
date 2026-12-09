@@ -29,12 +29,17 @@ jobs:
       (github.event_name == 'workflow_run' &&
        github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.head_repository.full_name == github.repository &&
-       (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch') &&
-       (vars.WECHAT_MODE == 'draft' || vars.WECHAT_MODE == 'publish'))
-    runs-on: ${{ (github.event_name == 'workflow_dispatch' && inputs.mode == 'preview' && 'ubuntu-latest') || vars.WECHAT_RUNNER || 'ubuntu-latest' }}
+       (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))
+    runs-on: >-
+      ${{ ((github.event_name == 'workflow_dispatch' && inputs.mode == 'draft') ||
+           (github.event_name == 'workflow_run' && (vars.WECHAT_MODE == 'draft' || vars.WECHAT_MODE == 'publish')))
+           && (vars.WECHAT_RUNNER || 'ubuntu-latest') || 'ubuntu-latest' }}
     timeout-minutes: 8
     env:
-      SYNC_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.WECHAT_MODE }}
+      SYNC_MODE: >-
+        ${{ (github.event_name == 'workflow_dispatch' && inputs.mode) ||
+             (vars.WECHAT_MODE == 'draft' && 'draft') ||
+             (vars.WECHAT_MODE == 'publish' && 'publish') || 'preview' }}
       ARCHIVE_DATE: ${{ inputs.archive_date }}
       ARCHIVE_STARTED: ${{ github.event.workflow_run.run_started_at }}
     steps:
