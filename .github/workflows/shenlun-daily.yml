@@ -19,12 +19,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install HTML parser
         run: python3 -m pip install beautifulsoup4==4.13.4
-      - name: Collect and archive
-        run: python3 plugins/shenlun-daily/scripts/update.py
-      - name: Save archive to main
+      - name: Collect and save archive
         run: |
-          git add shenlun/
-          if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '更新申论每日摘抄'
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            git switch --detach FETCH_HEAD
+            python3 plugins/shenlun-daily/scripts/update.py
+            git add shenlun/
+            if git diff --cached --quiet; then
+              echo 'Current date is already archived.'
+              exit 0
+            fi
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m '更新申论每日摘抄'
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Archive push failed on attempt $attempt; refreshing main."
+          done
+          exit 1
