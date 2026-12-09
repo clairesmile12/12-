@@ -8,6 +8,19 @@
 
 已核对的案例会标出事实、分论点、论据边界及卷别用法。自拟练习附自查要点和易失分处。
 
+## 微信公众号同步
+
+公众号工作流在每日定时归档成功后读取当日 Markdown。稿件沿用仓库中的素材和来源，表格在手机端按条展开，文末“阅读原文”指向当期网页。只有归档包含素材时才同步。
+
+1. 在公众号后台确认草稿箱权限。准备公众号的 AppID、AppSecret，以及同一公众号中一张已上传为永久图片素材的封面 `media_id`。
+2. 在仓库 **Settings → Secrets and variables → Actions → Secrets** 创建 `WECHAT_APP_ID`、`WECHAT_APP_SECRET`、`WECHAT_THUMB_MEDIA_ID`。把执行同步的 runner 的固定公网出口 IP 加入公众号 API IP 白名单。如使用带固定出口的 Linux runner，在 **Variables** 中把 `WECHAT_RUNNER` 设为它的专用标签，runner 需要能运行 `python3 -m pip`。
+3. 在 **Actions → 每日申论同步到微信公众号** 以 `preview` 生成可下载的 HTML 预览，或以 `draft` 发送指定日期做草稿联调。可用北京时间的历史归档日期，例如 `2026-12-09`。预览使用 GitHub 托管 runner。
+4. 草稿验证通过后，在 **Variables** 中把 `WECHAT_MODE` 设为 `draft`，每日同步到草稿箱。如果公众号已开通发布接口，可改成 `publish`，从下一期开始申请公开发布并查询结果。公开发布会生成文章链接。粉丝群发由公众号运营者在后台操作。留空或删除 `WECHAT_MODE` 可关闭自动同步。
+
+同步会按当期标题查找已有草稿，保留后台已编辑的版本。自动发布还会先检查已发布记录。如果草稿已存在，或发布请求超时、仍在处理中，请先在微信后台确认对应日期的草稿及发布状态。已发布或已手动群发的日期无需再次手动同步。
+
+[GitHub runner 出口 IP 说明](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#ip-addresses)
+
 ## 每日归档
 
 - [2026-12-09](daily/2026-12-09.md)
