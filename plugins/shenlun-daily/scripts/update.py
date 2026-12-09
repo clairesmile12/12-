@@ -12,7 +12,7 @@ ROOT = Path("shenlun")
 TODAY = datetime.now(ZoneInfo("Asia/Shanghai")).date()
 TOPICS = [
     ("经济发展／提振消费", "对策段", ("提振消费", "扩大内需", "消费场景", "场景供给", "消费链条", "跟踪问效")),
-    ("基层治理／矛盾化解", "对策段", ("基层治理", "矛盾化解", "协商议事", "网格化", "调解", "群众诉求")),
+    ("基层治理／矛盾化解", "对策段", ("基层治理", "矛盾化解", "协商议事", "网格化", "调解", "群众诉求", "清雪除冰", "社区工作者")),
     ("民生保障／公共服务", "对策段", ("公共服务", "民生保障", "社会救助", "养老服务", "便民服务", "群众需求")),
     ("乡村振兴／产业发展", "分论点或对策段", ("乡村振兴", "特色产业", "农民增收", "联农带农", "产业链", "合作社")),
     ("生态保护／绿色发展", "分论点或对策段", ("绿色发展", "生态保护", "节能降碳", "循环利用", "污染治理", "生态修复")),
@@ -60,9 +60,38 @@ CASE_GUIDES = {
     ),
 }
 
+# Host, channel, article path, preferred article-body containers.
+MEDIA = {
+    "www.news.cn": ("新华网", "https://www.news.cn/politics/", r"/20\d{6}/[a-f0-9]+/c\.html$", ("#detail", ".main-aticle", ".article")),
+    "news.cctv.cn": ("央视网", "https://news.cctv.cn/china/index.shtml", r"/20\d{2}/\d{2}/\d{2}/ARTI[^/]+\.shtml$", (".content_area", ".cnt_bd", "#content_area")),
+    "news.cctv.com": ("央视网", "", r"/20\d{2}/\d{2}/\d{2}/ARTI[^/]+\.shtml$", (".content_area", ".cnt_bd", "#content_area")),
+    "guancha.gmw.cn": ("光明网", "https://guancha.gmw.cn/node_86599.htm", r"/20\d{2}-\d{2}/\d{2}/content_\d+\.htm$", (".u-mainText", "#contentMain", ".article")),
+    "www.ce.cn": ("中国经济网", "https://www.ce.cn/", r"/20\d{6}/t20\d{6}_\d+\.shtml$", ("#article", ".TRS_Editor", ".article")),
+    "district.ce.cn": ("中国经济网", "", r"/20\d{6}/t20\d{6}_\d+\.shtml$", ("#article", ".TRS_Editor", ".article")),
+    "zjnews.zjol.com.cn": ("浙江在线", "https://zjnews.zjol.com.cn/xnlm/zjxw_xl/zjxw_xl_pplm_zth/", r"/20\d{6}/t20\d{6}_\d+\.shtml$", ("#article", ".article-content", ".TRS_Editor")),
+    "cd.scol.com.cn": ("四川在线", "https://cd.scol.com.cn/ms/", r"/20\d{6}/\d+\.html$", ("#article", "#content", ".article-content")),
+}
+
+ACTIONS = ("清理", "核实", "协商", "清运", "调解", "检查", "转诊", "改造", "登记", "分担",
+           "补贴", "受理", "办理", "反馈", "陪诊", "走访", "巡查", "调配", "对接", "监测",
+           "互认", "核验", "改签", "核销", "铺设", "限流", "清障", "调度", "核对")
+DETAILS = ("坡道", "积雪", "主干道", "楼栋", "入户", "权属", "施工", "订单", "转诊", "窗口",
+           "名单", "费用", "执法记录", "许可证", "检测报告", "平台", "票根", "维修", "管网",
+           "投诉", "台账", "灌溉", "工单", "材料", "污水", "采光", "排水", "就医", "取样")
+CONTEXT = ("居民", "村民", "商户", "企业", "农户", "志愿者", "工作人员", "居委会", "社区", "街道", "部门", "执法人员")
+VAGUE = ("提质增效", "焕发活力", "书写篇章", "凝聚合力", "激发活力", "贡献力量", "久久为功", "高质量发展")
+
+def evidence_score(sentence):
+    actions = sum(word in sentence for word in ACTIONS)
+    specific = sum(word in sentence for word in DETAILS)
+    quantity = bool(re.search(r"\d+\s*(?:户|件|分钟|小时|天|处|台|米|公里|元|次|个|%)", sentence))
+    if not actions or not (specific or quantity):
+        return 0
+    return 2 * actions + 2 * specific + 2 * quantity + any(word in sentence for word in CONTEXT) - sum(word in sentence for word in VAGUE)
+
 HOSTS = {"paper.people.com.cn", "www.banyuetan.org", "banyuetan.org",
          "opinion.people.com.cn", "politics.people.com.cn",
-         "www.gov.cn", "www.moa.gov.cn", "xccys.moa.gov.cn"}
+         "www.gov.cn", "www.moa.gov.cn", "xccys.moa.gov.cn"} | MEDIA.keys()
 
 def fetch(url):
     try:
@@ -87,7 +116,8 @@ def links(page, kind):
         path = urlsplit(url).path
         label = anchor.get_text(" ", strip=True)
         match = (
-            kind == "paper" and host == "paper.people.com.cn" and "/content_" in path
+            kind == "media" and host in MEDIA and re.search(MEDIA[host][2], path)
+            or kind == "paper" and host == "paper.people.com.cn" and "/content_" in path
             or kind == "people" and host in {"opinion.people.com.cn", "politics.people.com.cn"} and re.search(r"/n1/\d{4}/\d{4}/", path)
             or kind == "gov" and host == "www.gov.cn" and re.search(r"/\d{6}/content_\d+\.htm$", path)
             or kind == "moa" and host in {"www.moa.gov.cn", "xccys.moa.gov.cn"} and re.search(r"/\d{6}/t\d{8}_\d+\.htm$", path)
@@ -119,6 +149,8 @@ def article(url):
         publisher = "半月谈"
         if not re.search(r"来源\s*[：:]\s*半月谈|半月谈记者", soup.get_text(" ", strip=True)):
             return None
+    elif host in MEDIA:
+        publisher = MEDIA[host][0]
     elif host == "www.gov.cn":
         publisher = "中国政府网"
     elif host in {"www.moa.gov.cn", "xccys.moa.gov.cn"}:
@@ -129,11 +161,15 @@ def article(url):
             return None
     title = soup.select_one("h1, .article_title")
     selectors = ("#ozoom",) if host == "paper.people.com.cn" else ("#UCAP-CONTENT", ".TRS_Editor", "#rwb_zw", ".rm_txt_con", ".article-content", "#articleContent")
+    if host in MEDIA:
+        selectors = MEDIA[host][3] + ("#articleContent", "#detailContent", ".TRS_Editor", "article")
     body = next((node for selector in selectors if (node := soup.select_one(selector))), None)
     if title is None or body is None:
         return None
     paragraphs = [element.get_text("", strip=True) for element in body.select("p")]
     combined = " ".join(paragraphs)
+    if not any(evidence_score(paragraph) > 0 for paragraph in paragraphs):
+        return None
     if len(combined) < 160:
         return None
     topic = max(TOPICS, key=lambda item: sum(word in combined for word in item[2]))
@@ -142,8 +178,8 @@ def article(url):
         return None
     sentences = (sentence.strip() for p in paragraphs
                  for sentence in re.findall(r"(?:^|(?<=[。！？]))[^。！？]+[。！？]", p))
-    quote = max((s for s in sentences if 10 <= len(s) <= 32 and any(term in s for term in terms)),
-                key=lambda s: sum(term in s for term in terms), default="")
+    quote = max((s for s in sentences if 12 <= len(s) <= 42 and evidence_score(s) >= 4),
+                key=evidence_score, default="")
     matched_case = next(((keys, analysis) for keys, analysis in CASE_ANALYSES
                          if all(key in combined for key in keys)), None)
     keys, paragraph = matched_case or ((), "")
@@ -160,6 +196,7 @@ def collect(history, recent):
         ("https://www.gov.cn/zhengce/", "gov"),
         ("https://xccys.moa.gov.cn/gzdt/", "moa"),
     ]
+    sources.extend((channel, "media") for _, channel, _, _ in MEDIA.values() if channel)
     day = TODAY
     sources.extend((f"https://paper.people.com.cn/rmrb/pc/layout/{day:%Y%m/%d}/node_{page}.html", "paper")
                    for page in ("05", "11", "14"))
@@ -246,7 +283,7 @@ def render(item):
           if paragraph else []),
         "",
         *render_guidance(guide, practice),
-        f"来源：{media} · {published} · [{escaped_title}]({url})",
+        f"发布平台：{media} · {published} · [{escaped_title}]({url})",
         "",
     ]
 

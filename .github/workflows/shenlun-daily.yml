@@ -21,6 +21,13 @@ jobs:
         run: python3 -m pip install beautifulsoup4==4.13.4
       - name: Check collector syntax
         run: python3 -m py_compile plugins/shenlun-daily/scripts/update.py
+      - name: Verify practical excerpt filter
+        run: |
+          PYTHONPATH=plugins/shenlun-daily/scripts python3 - <<'PY'
+          from update import evidence_score
+          assert evidence_score("久久为功，凝聚合力，持续激发活力。") == 0
+          assert evidence_score("社区组织志愿者清理主干道积雪。") >= 4
+          PY
       - name: Collect and save archive
         run: |
           archive_date=$(TZ=Asia/Shanghai date +%F)
