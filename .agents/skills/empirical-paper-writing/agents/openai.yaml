@@ -1,0 +1,13 @@
+interface:
+  display_name: Empirical Paper Writing
+  short_description: Develop evidence-led management research papers
+  default_prompt: Use this skill to develop or revise my empirical research manuscript.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
