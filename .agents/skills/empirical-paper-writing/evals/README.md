@@ -6,3 +6,5 @@
 - python3 check.py answers.json > report.json 核对编号、位置、逐字证据与字段，输出分数上限和逐条参考对照。缺项计零，未知编号或格式错误拒收。
 - 由独立人员按 expected-outputs/key.json 核语义，允许等义，wrong 表示典型误判。R03 每题 0 漏检或认可错误，1 泛泛质疑，2 正确定位并解释，3 再给原文证据、可信替代解释及可执行修订并填证据等级、置信度与确认点。上限不等于得分。引用错误句作批评不扣分。
 - 人评保存为编号到整数的 JSON。python3 check.py answers.json scores.json previous.json 输出人评分与逐项下降。首次省略 previous.json。缺答、退步或任一人评分低于2返回非零。阈值为本地回归提醒。人工复核编造证据直接判零。全为含错片段，不能估计误报率。不要用答案生成候选答卷。
+
+另见[反向测试计划草案](reverse-test-plan.md)。现有脚本仅检查原20题，不能计算草案所列人工指标。
