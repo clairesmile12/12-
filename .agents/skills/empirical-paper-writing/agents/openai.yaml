@@ -1,7 +1,7 @@
 interface:
-  display_name: Empirical Paper Writing
-  short_description: Develop evidence-led management research papers
-  default_prompt: Use this skill to develop or revise my empirical research manuscript.
+  display_name: 经营学顶刊论文写作
+  short_description: 从顶刊精读、选题和实证设计到中英文写作、博士论文审查与投稿
+  default_prompt: 请用 $empirical-paper-writing 根据我的研究目标和现有材料，完成本阶段的经营学论文写作或审阅，明确证据边界。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
