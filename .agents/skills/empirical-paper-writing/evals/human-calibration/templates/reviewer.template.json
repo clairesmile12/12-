@@ -1,0 +1,21 @@
+{
+  "reviewer_alias": "",
+  "rubric_version": "",
+  "items": [
+    {
+      "case_id": "EXAMPLE_ONLY",
+      "ratings": [
+        {
+          "dimension_id": "D_EXAMPLE",
+          "score": null,
+          "reason": "",
+          "na_reason": null
+        }
+      ],
+      "current_evaluation": null,
+      "unacceptable_error": null,
+      "unnecessary_forced_change": null,
+      "notes": ""
+    }
+  ]
+}

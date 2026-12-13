@@ -1,6 +1,6 @@
 # 反向审查开发集 v0.2.0
 
-这里提供固定输入、评分工具及[开发记录](pilot.md)。原[指标规范](../reverse-test-plan.md)仍是待验证草案。仅适用于一题一个决定性判断和至多一项动作。一个母稿两份，每份具有一个主要判定点。不能直接对不限长度的自由审稿意见套用本脚本。
+这里提供固定输入、评分工具及[开发记录](pilot.md)。原[历史指标规范](https://github.com/clairesmile12/12-/blob/dba333e4c50c2d4b06b1264322a82bdcea7170da/.agents/skills/empirical-paper-writing/evals/reverse-test-plan.md)仍是待验证草案。仅适用于一题一个决定性判断和至多一项动作。一个母稿两份，每份具有一个主要判定点。不能直接对不限长度的自由审稿意见套用本脚本。
 
 ## 发题和冻结
 

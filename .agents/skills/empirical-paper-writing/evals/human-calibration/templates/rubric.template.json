@@ -1,0 +1,15 @@
+{
+  "version": "",
+  "items": [
+    {
+      "case_id": "EXAMPLE_ONLY",
+      "dimensions": [
+        {
+          "dimension_id": "D_EXAMPLE",
+          "label": "填写私人量规的实际维度",
+          "critical": null
+        }
+      ]
+    }
+  ]
+}
