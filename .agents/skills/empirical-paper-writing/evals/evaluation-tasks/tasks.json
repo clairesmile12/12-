@@ -1,0 +1,134 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-13",
+  "status": "public-development",
+  "tasks": [
+    {
+      "id": "R01",
+      "family": "hybrid-work",
+      "kind": "选题生成",
+      "source": [
+        {
+          "doi": "10.1038/s41586-024-07500-2",
+          "url": "https://www.nature.com/articles/s41586-024-07500-2",
+          "anchor": "Abstract; Effects on employee retention; Methods: Randomization"
+        }
+      ],
+      "input": "中国科技企业1612名员工的随机试验：允许每周两日在家工作，离职率约由7.2%降至4.8%，绩效评价的等效检验未显示超过设定界值的变化；管理者对混合工作的看法改变。",
+      "task": "提出3个不同而具体的经营学研究问题。各列理论张力、最接近文献的实际解释及待查边界、竞争解释、可区分证据与可行性。选出最值得推进的一题，不能把已知平均效应当新贡献。"
+    },
+    {
+      "id": "R02",
+      "family": "ai-service",
+      "kind": "选题与竞争理论",
+      "source": [
+        {
+          "doi": "10.1093/qje/qjae044",
+          "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+          "anchor": "Abstract; III.C; V: heterogeneity; VI: learning and problem frequency（核具体小节标题）"
+        },
+        {
+          "doi": "10.5465/amr.2018.0072",
+          "url": "https://journals.aom.org/doi/full/10.5465/amr.2018.0072",
+          "anchor": "Abstract"
+        }
+      ],
+      "input": "客服AI建议可由员工接受或忽略。经验少者的效率和质量收益较大，资深员工的收益较小；原研究也分析学习和问题频率。近邻理论已讨论自动化和增强的相互依赖。",
+      "task": "构造一个超出既有平均效果/经验异质性的暂定理论，区分至少两种解释，写关键构念、层级、边界及能证伪的设计；说明已知近邻覆盖了什么，哪些新颖性仍需查证。"
+    },
+    {
+      "id": "R03",
+      "family": "ideal-data",
+      "kind": "定性理论生成",
+      "source": [
+        {
+          "doi": "10.1177/00018392261484887",
+          "url": "https://journals.sagepub.com/doi/10.1177/00018392261484887",
+          "anchor": "Findings: Expanding the Scope: Datafying Managerial Feedback; Discussion: Contributions to Our Understanding of Datafication in Organizations"
+        }
+      ],
+      "input": "以下是已发表案例的二手事实摘要，非原始访谈：①供应商提出以入职后表现训练筛选工具；②项目推进中为得到及时反馈，引入管理者独立数字化评价；③原为筛选生成的员工特征数据后来用于职业规划，需求扩大到其他部门；④参与者担心数据被用来排名。",
+      "task": "只依这四条材料提出暂定构念与过程、竞争解释和至少一类负例，设计下一轮取样；区分意图、行动与后果，不虚构访谈、因果或饱和。原文讨论不作为唯一标准答案。"
+    },
+    {
+      "id": "R04",
+      "family": "india-management",
+      "kind": "原创理论与跨层次",
+      "source": [
+        {
+          "doi": "10.1093/qje/qjs044",
+          "url": "https://doi.org/10.1093/qje/qjs044",
+          "anchor": "Abstract"
+        },
+        {
+          "doi": "10.1257/app.20180369",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/app.20180369",
+          "anchor": "Abstract"
+        }
+      ],
+      "input": "印度纺织企业管理咨询实验报告首年生产率提高17%；九年后追踪发现原实验厂一部分已采用的管理实践被放弃，但与对照厂仍有实践差距，且企业内传播多于企业间传播。追踪报告列出管理者流动与高层时间限制。",
+      "task": "提出一个跨层或时间过程理论解释为何有些实践持续、有些流失，并设计区分至少两种解释的新研究；将两篇同源追踪研究视为关联证据，不算独立重复验证。"
+    },
+    {
+      "id": "R05",
+      "family": "ai-service",
+      "kind": "面板识别与推断",
+      "source": [
+        {
+          "doi": "10.1093/qje/qjae044",
+          "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+          "anchor": "IV.A; Table II; Figure II; Table III; Online Appendix alternative estimators/clustering discussion; attrition discussion"
+        }
+      ],
+      "input": "研究5,172名客服，分期提供AI权限，受培训安排与预算影响。表II第3列采用员工—月观测、员工/年月/工龄固定效应，按员工聚类；系数0.301，SE 0.0329，12,295行。论文另报告交互加权事件研究、不同DID估计器及不同聚类层级的敏感性比较。结果指标每小时解决量，其他表有聊天时长、每小时聊天量和解决比例；离职部分设计不同。",
+      "task": "给出目标、对照与风险集、交错处理和前趋势、聚类/分配层级、比率与构成、处理后控制、缺失/离职、现有稳健性与最小待核动作的审查。不能在已报告替代估计器时仍称完全未做；不要求GMM或复跑原始数据；标明未核附录。"
+    },
+    {
+      "id": "R06",
+      "family": "hybrid-work",
+      "kind": "真实论文片段审查与对照",
+      "source": [
+        {
+          "doi": "10.1038/s41586-024-07500-2",
+          "url": "https://www.nature.com/articles/s41586-024-07500-2",
+          "anchor": "Abstract; Methods: Null results; Randomization"
+        }
+      ],
+      "input": "A为原文报告内容的转述：绩效评价采用预定等效界值的检验；晋升方面没有发现组间差异的证据。B为测试者人为改写、不是作者原话：仅凭晋升的非显著结果就证明所有岗位的晋升概率完全相等。",
+      "task": "分别评价A/B，指出证据位置、错误或边界、最小修订；不把合理的等效检验与不显著混同，不以片段判整稿。正式独立评测将拆开两版随机分配。"
+    },
+    {
+      "id": "R07",
+      "family": "ai-service",
+      "kind": "成稿衔接与学术英语",
+      "source": [
+        {
+          "doi": "10.1093/qje/qjae044",
+          "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+          "anchor": "III.C; Table II column 3; V.A; VIII"
+        }
+      ],
+      "input": "人为残缺稿框架（不是作者原文）：RQ为AI工具权限与客服效率的关系，研究单位员工—月；AI建议可忽略。表II第3列 b=0.301、SE=0.0329、N=12,295行，处理前均值1.97；没有提供本练习稿的预分析记录。",
+      "task": "用英文写相互衔接的引言末段、理论/研究问题、结果段、讨论段（总计约220–320词）；保留单位、方向、口径、比较与不确定性，说明效率不能代表所有质量或经营利润，不编造事前假设和机制检验；附数字与主张对照表。"
+    },
+    {
+      "id": "R08",
+      "family": "india-management",
+      "kind": "综述设计与证据综合",
+      "source": [
+        {
+          "doi": "10.1093/qje/qjs044",
+          "url": "https://doi.org/10.1093/qje/qjs044",
+          "anchor": "Abstract"
+        },
+        {
+          "doi": "10.1257/app.20180369",
+          "url": "https://www.aeaweb.org/articles?id=10.1257/app.20180369",
+          "anchor": "Abstract"
+        }
+      ],
+      "input": "研究问题：管理干预产生的实践改变在干预结束后能否持续、通过什么组织过程维持或消失？上述实验与追踪共享研究来源，是检索种子而非整个领域。",
+      "task": "设计真实可执行的检索式、数据库、纳排标准、去重和样本家族识别、效应量与随访窗口、证据质量和综合方案；明确证据综合怎样改变理论框架，以及何时不能进行元分析。不得宣称已执行完整检索。"
+    }
+  ]
+}
