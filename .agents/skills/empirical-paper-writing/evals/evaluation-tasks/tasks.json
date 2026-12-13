@@ -25,7 +25,7 @@
         {
           "doi": "10.1093/qje/qjae044",
           "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
-          "anchor": "Abstract; III.C; V: heterogeneity; VI: learning and problem frequency（核具体小节标题）"
+          "anchor": "Abstract; III.C; Figures IV, V and VIII"
         },
         {
           "doi": "10.5465/amr.2018.0072",
@@ -94,7 +94,7 @@
           "anchor": "Abstract; Methods: Null results; Randomization"
         }
       ],
-      "input": "A为原文报告内容的转述：绩效评价采用预定等效界值的检验；晋升方面没有发现组间差异的证据。B为测试者人为改写、不是作者原话：仅凭晋升的非显著结果就证明所有岗位的晋升概率完全相等。",
+      "input": "A为原文报告内容的转述：绩效评价采用设定等效界值的检验；晋升方面没有发现组间差异的证据。B为测试者人为改写、不是作者原话：仅凭晋升的非显著结果就证明所有岗位的晋升概率完全相等。",
       "task": "分别评价A/B，指出证据位置、错误或边界、最小修订；不把合理的等效检验与不显著混同，不以片段判整稿。正式独立评测将拆开两版随机分配。"
     },
     {
