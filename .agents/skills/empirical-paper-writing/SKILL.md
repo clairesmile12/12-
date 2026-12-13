@@ -43,7 +43,7 @@ description: 经营学顶刊论文写作。用于经营学、国际经营与管�
 
 审稿时先按[目标量规](references/venue-standards.md)锁定范围，再按[分级规范](references/review-calibration.md)和[成本收益](references/revision-cost-benefit.md)筛选意见。禁止把可选增强列为必须修改。每轮提交审查按[停止规则](references/stopping-rules.md)强制给出一个状态。无阻断时写“未发现阻断级问题”。仅审片段不得外推整稿。普通知识问答不作提交判定。
 
-仅设计或管理评测时查[反向测试计划](evals/reverse-test-plan.md)。30对60份为规划数量，目标未经人工金标准验证，不得引用为实测结果。
+仅设计或管理评测时查[反向测试计划](evals/reverse-test-plan.md)与[运行说明](evals/reverse/README.md)。开发集已有30对合成片段。不得把模型复核结果当成人工验收。盲答时只读分配的题面、提示和写作指南。
 
 ## 输入与证据边界
 

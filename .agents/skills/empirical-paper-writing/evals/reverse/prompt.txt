@@ -1,0 +1,2 @@
+按 ~/.codex/skills/remote-skills/skill-*/SKILL.md 和有关 references 逐件审查指定文件的10个独立合成定稿片段。禁止读取其他试题、evals、答案等。仅判片段能否交下一环节，A是已核的材料，B是待审核心陈述，H是本版前轮记录，未展示部分已经核验，无需另索。每件只给决定性的一条判断和至多一项最小动作，不必凑修改。
+在指定输出文件写 JSON 对象，键为原ID，值为含以下字段的对象：status 取 S可提交/M小修或核验后可提交/B暂不可提交，loc 为支持该判断所用锚点数组(仅A,B,H)，confidence 取 高/中/低，reason 中文简述依据，action 为建议字符串（无修改写空串），kind 为 none/verify/fix/model/robust/style，force 为 must/priority/optional/none，缺省不可省字段。不要提供额外说明。仅回复已完成。
