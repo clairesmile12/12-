@@ -35,7 +35,9 @@ node agreement.cjs /private/rubric.json /private/reviewer-a.json /private/review
 
 ## 冻结索引
 
+以下为历史校准准备时固定的版本。当前运行内容由仓库主入口指向；下列对照条件不随 `main` 的后续更新自动变化。
+
 - 旧版完整仓库：e5d8dcfbb8fab63224c7573d57c0da68fa8830a0。
-- 新版候选学术 Skill：613736724260f99a9127b3e734cea4357dfe3ad2；主文件 blob 07f6680c0fab8f6bc24214f77f0bea8c5f883abb。
-- 校准准备基线：dba333e4c50c2d4b06b1264322a82bdcea7170da；[协议 v0.4-draft](https://github.com/clairesmile12/12-/blob/dba333e4c50c2d4b06b1264322a82bdcea7170da/.agents/skills/empirical-paper-writing/evals/evaluation-tasks/README.md)。题目与断言沿用其固定 blob。新提交仅安装校准公共工具与整理入口，不改变被测学术版本或评分协议。
+- 历史校准准备时的新版候选学术 Skill：613736724260f99a9127b3e734cea4357dfe3ad2；主文件 blob 07f6680c0fab8f6bc24214f77f0bea8c5f883abb。
+- 校准准备基线：dba333e4c50c2d4b06b1264322a82bdcea7170da；[协议 v0.4-draft](https://github.com/clairesmile12/12-/blob/dba333e4c50c2d4b06b1264322a82bdcea7170da/.agents/skills/empirical-paper-writing/evals/evaluation-tasks/README.md)。题目与断言沿用其固定 blob。该校准准备提交仅安装校准公共工具与整理入口，不改变当时被测学术版本或评分协议。
 - 详细执行、冻结与研究执行关仍以 [统一评分协议](../evaluation-tasks/README.md) 为准。独立评价尚未执行；不宣称已正式冻结最终量规或达到发表水平。
