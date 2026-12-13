@@ -1,15 +1,19 @@
 ---
 name: empirical-paper-writing
-description: 经营学研究与论文写作。用于从零选题与查新、理论和研究设计、顶刊范文精读、中英文成稿、实质审阅、审稿意见回复和投稿材料准备，也支持博士论文跨章一致性与答辩。纯翻译、文字润色、排版或引文格式转换不启动完整研究审查。
+description: 经营学研究与论文写作。用于从零选题与查新、理论和研究设计、顶刊范文精读、中英文成稿、实质审阅、审稿意见回复和投稿材料准备，也支持博士论文跨章一致性、答辩及跨账号或模型的项目接续。纯翻译、文字润色、排版或引文格式转换不启动完整研究审查。
 ---
 
 # 经营学顶刊论文写作
+
+内容版本：2026.12.14-r2。版本标识用于接续与核对，不代表已通过独立能力验收。
 
 目标：主动生成有价值的研究问题、理论和可检验的解释，按证据完成研究与成稿；审查作为质量控制，不取代研究创造。默认中文解释，英文成稿使用自然学术英语，尊重作者原意、目标读者及校规。称呼论文 Skills、经营学写作、顶刊写作时沿用本入口。
 
 ## 先确定任务深度
 
 从已有上下文确定交付目标、材料版本与范围，接续已完成工作。缺失信息只有会改变下一步行动时才询问；能够先做的检索、分析或修订先完成。
+
+规则以实际可读取的本入口和参考文件为准，不依赖原账号的聊天记忆。接续项目或更换工具时按[项目接续与环境适配](references/portability-and-continuity.md)核对材料和实际能力；权限或工具不足时交付可完成部分，不宣称已经读取、检索或执行。
 
 - **轻任务**：纯翻译、润色、排版和参考文献格式转换直接交付所需文本，不展开证据账本、选题流程或提交判定；保留数字、限定语与研究立场。格式转换不等于引用真实性核验，发现与当前改写直接相关的实质矛盾时简短标注。
 - **研究任务**：按下表读取所需模块。只有领域或资源条件也能开始选题；只问一个问题时不要展开整稿审查。用户要求修改时落实修改，不止给建议。
@@ -25,12 +29,14 @@ description: 经营学研究与论文写作。用于从零选题与查新、理�
 |评价/文本测量、比率解释|[评价有效性 A02](references/advanced-research-logic.md#a02)、[比例与绝对量 A03](references/advanced-research-logic.md#a03)；面板情境用面板清单对应项，不重复审查|
 |论文精读、写作动作学习|[输出模板](references/output-template.md)的三层拆解；定量全文执行其中六项核对；[写作动作](references/writing-moves.md)|
 |期刊/范文选择、跨篇学习|[期刊校准](references/journal-calibration.md)＋[范文索引](references/journal-profiles.md)，再读对应原文；[原四例](references/journal-examples.md)、[管理学范文](references/management-q1-writing-examples.md)按需使用|
+|新文献吸收、稿本/阅读范围与更正核对|[来源及合并记录](references/literature-source-register.md)；按期刊校准入库，区分新增动作、边界例证和未纳入候选|
 |改变理论前提、复杂预测兑现、混合证据写作|[前提比较 W01](references/strategy-and-evidence-writing.md#w01)、[预测兑现 W02](references/strategy-and-evidence-writing.md#w02)、[证据衔接 W03](references/strategy-and-evidence-writing.md#w03)；不强制增加模型或访谈|
 |从选题到完整稿件|[成稿指南](references/manuscript-development.md)；[写作动作](references/writing-moves.md)；有迁移/改写任务时读 [迁移与修订](references/transfer-and-revision.md)|
 |已有稿件审阅、博士论文、答辩|[审读与作者决策](references/review.md)；按相关方法指南与写作任务选择，先诊断，仅明确要求改写时才修改正文|
 |提交前审查、是否继续修改|[目标量规](references/venue-standards.md)＋[审查分级](references/review-calibration.md)＋[成本收益](references/revision-cost-benefit.md)＋[停止规则](references/stopping-rules.md)|
 |返修、教授或审稿人意见、response to reviewers|[逐条回复与返修闭环](references/response-to-reviewers.md)；意见覆盖、实际修订、回复措辞和最终位置逐项对应|
 |cover letter、投稿文件、图表附录、声明与引文格式|[投稿文件准备](references/submission-package.md)；先核目标期刊与投稿阶段的官方要求，再生成文件清单和草稿|
+|换账号/换模型、恢复项目、长附件或工具受限|[项目接续与环境适配](references/portability-and-continuity.md)；复用当前材料与决策记录，只补影响下一步的缺件|
 
 混合研究按问题界定各部分及整合逻辑。中文、英文、韩文期刊与学位论文均以指定期刊/学校要求为准；尚未校准的刊物不套用英文学刊口吻或自称已掌握其规则。政策评估先辨政策内容、实施时间、适用对象与估计目标，不因题目含“政策”就选择 DID。
 

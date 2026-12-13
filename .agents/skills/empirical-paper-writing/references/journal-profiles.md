@@ -1,6 +1,6 @@
 # 经营学范文索引
 
-从问题选阅读角度。AMJ 追问理论解释改变了什么，SMJ 追问战略选择和竞争条件，JIBS 追问跨境差异为何必要，Management Science 追问设计能区分哪些解释，Organization Science 追问组织机制怎样运作。这些是编辑提示，非期刊政策。来源按作者回查[基础范文](journal-examples.md)与[管理学范文](management-q1-writing-examples.md)，或按下方 A、T、W、E 稳定编号查找具体动作。以下为已有笔记的分析性重构，竞争解释列是待查项，不代表原文已排除。未核处回原文，勿用索引直接引证。
+从问题选阅读角度。AMJ 追问理论解释改变了什么，SMJ 追问战略选择和竞争条件，JIBS 追问跨境差异为何必要，Management Science 追问设计能区分哪些解释，Organization Science 追问组织机制怎样运作。这些是编辑提示，非期刊政策。来源按作者回查[基础范文](journal-examples.md)与[管理学范文](management-q1-writing-examples.md)，或按下方 A、T、W、E、L 稳定编号查找具体动作。以下为已有笔记的分析性重构，竞争解释列是待查项，不代表原文已排除。未核处回原文，勿用索引直接引证。
 
 |案例|问题|缺口|机制线索|竞争解释与核查|数据与识别|兑现范围|可迁移|勿照搬|
 |---|---|---|---|---|---|---|---|---|
@@ -51,4 +51,17 @@
 |Lane 等 SMJ 2026|[W03](strategy-and-evidence-writing.md#w03) 定量结果与定性资料按观察单元衔接|配对与评论不证明因果中介|
 
 [E01 AMJ 编辑指导](strategy-and-evidence-writing.md#e01)作为写作与多方法设计参考，不作为实证范文。
+
+## L 系列：已合并的补充范例
+
+下列来源用于细化既有动作；迁移建议未独立验收，不计为六项已验证新能力。完整题录、版本、阅读范围和定位见[文献来源登记](literature-source-register.md)。
+
+|来源|合并位置与用途|使用边界|
+|---|---|---|
+|[L01 Alvesson 与 Sandberg，AMR 2011](literature-source-register.md#l01)|选题：前提归属及是否仍被沿用|不把单篇观点称领域共识|
+|[L02 Whetten，AMR 1989](literature-source-register.md#l02)|选题：解释变化链|概念论述不是现行投稿硬规则|
+|[L03 Levine 与 Toffel，Management Science 2010](literature-source-register.md#l03)|选题：认证采用、存活与结果人群|不直接迁移为创新因果结论|
+|[L04 Novelli 与 Spina，SMJ 2024](literature-source-register.md#l04)|选题：已决定事项与开放问题|任务迁移待验证；公式须并读更正|
+|[L05 Bernstein，ASQ 2012](literature-source-register.md#l05)|W03：研究组件的证据分工|总效果不等于各机制独立识别|
+|[L06 Ramarajan 与 Yen，ASQ 2024](literature-source-register.md#l06)|T02：意义、行动和受益的证据对象|不把身份自述升级为实际效果|
 

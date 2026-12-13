@@ -1,15 +1,15 @@
 {
   "scope": "SKILL.md, references, agents metadata, assets; evaluation files excluded",
-  "reference_files": 22,
-  "runtime_files": 25,
-  "local_markdown_links_checked": 67,
-  "unique_doi_link_count": 34,
+  "reference_files": 24,
+  "runtime_files": 27,
+  "local_markdown_links_checked": 101,
+  "unique_doi_link_count": 41,
   "doi_count_meaning": "Linked identifiers only; not a count of fully read or validated papers",
   "files": [
     {
       "path": "SKILL.md",
-      "bytes": 8435,
-      "sha256": "9d402bde443855954d96a41059e511b7c4fd69fa5aea3344d89d67d07691db80"
+      "bytes": 9305,
+      "sha256": "94477618f94b82782dc39ab5361daf8396a63e0c91d6440c98a4aa1b6258a122"
     },
     {
       "path": "references/advanced-research-logic.md",
@@ -18,8 +18,8 @@
     },
     {
       "path": "references/journal-calibration.md",
-      "bytes": 3780,
-      "sha256": "2155bd5efa2cc750685240b586130146bc57353e34e0d76085696c2a7fb67961"
+      "bytes": 4547,
+      "sha256": "ae7ed8a0b69d3c7a2606b136f58a622e2a4004a6fd02db5598139699efa8b55f"
     },
     {
       "path": "references/journal-examples.md",
@@ -28,18 +28,23 @@
     },
     {
       "path": "references/journal-profiles.md",
-      "bytes": 5142,
-      "sha256": "329763f01cd18eedacbc31277476fad73dccb836223ceec4511b2c16da045b46"
+      "bytes": 6358,
+      "sha256": "1ba229fbaf0d557577d82b02469deaabc2dd8ffbea50ef61ea7e27d44fb1446e"
+    },
+    {
+      "path": "references/literature-source-register.md",
+      "bytes": 8395,
+      "sha256": "2eeb49fd700909c6a5d5275544c01832829b5c66d3172c5e0c27d6a851806d45"
     },
     {
       "path": "references/management-q1-writing-examples.md",
-      "bytes": 9025,
-      "sha256": "e0b804f8406178715757b013a07f40e94e093ac318657279dbfbf900876d6f9f"
+      "bytes": 11850,
+      "sha256": "ed5899caf46f89ac5e8f02892276c26506301a86550021aa14f462110c698cfb"
     },
     {
       "path": "references/manuscript-development.md",
-      "bytes": 4539,
-      "sha256": "251e81ec2a2e58376cdb569279d6990e06fe180c71ed98adb1db8a78fdbfee50"
+      "bytes": 5104,
+      "sha256": "cef1c27cc56f3a840e6ba440e9da8a8b8c47269660d64553ca2cdb8c6de47f0a"
     },
     {
       "path": "references/method-lenses.md",
@@ -48,18 +53,23 @@
     },
     {
       "path": "references/original-theory-generation.md",
-      "bytes": 9273,
-      "sha256": "3515831f42ad9b66584fac52df2a4c0544b75aa56377189b46576dabe4179064"
+      "bytes": 10801,
+      "sha256": "3879fe0ad52c1920b88311eaa1a42dce5f84f84e612f83908bb5fd0f99dc3cff"
     },
     {
       "path": "references/output-template.md",
-      "bytes": 3147,
-      "sha256": "3f86bc4be20d536933e26f8d631d16f2061d92dd7276e90c124c3449c7e6ecfa"
+      "bytes": 3365,
+      "sha256": "e3f443d6cebc79ac29f6b1e09eb7419d8a5432b6c14b14932fd50de0bb335c25"
     },
     {
       "path": "references/panel_research_design_checklist.md",
       "bytes": 15069,
       "sha256": "4dfd8467572add3b753a7ee6e6d3c9c7ccfa2ee7553c91bf7dfe8f9f2f72b48c"
+    },
+    {
+      "path": "references/portability-and-continuity.md",
+      "bytes": 5367,
+      "sha256": "0d336339a5c2e4e36859838b32cc81ea9e4e102d5a4c505209d24e256699e8e1"
     },
     {
       "path": "references/response-to-reviewers.md",
@@ -93,8 +103,8 @@
     },
     {
       "path": "references/strategy-and-evidence-writing.md",
-      "bytes": 7758,
-      "sha256": "36792fcdc9d52191ceee1f09b5a07a9fed43424e18088cb35a702ab8412bf24e"
+      "bytes": 8331,
+      "sha256": "e264449fd9141b398d2742dd96848edf122f451af9f0dc1e3f796683bc595100"
     },
     {
       "path": "references/submission-package.md",
@@ -103,8 +113,8 @@
     },
     {
       "path": "references/theory-qualitative-synthesis.md",
-      "bytes": 11035,
-      "sha256": "61b247606dd87d31120c6c5e7e5938c3f5845ec3fe484c9a0b1fcf6e3f7de527"
+      "bytes": 11542,
+      "sha256": "f1ccf642a4a433ff12ba08e52eda6f2551a4d484d7fb044a16e1d74db318a8cb"
     },
     {
       "path": "references/transfer-and-revision.md",
@@ -133,7 +143,9 @@
     }
   ],
   "doi_links": [
+    "10.1002/smj.3636",
     "10.1002/smj.3677",
+    "10.1002/smj.70033",
     "10.1002/smj.70060",
     "10.1002/smj.70098",
     "10.1002/smj.70099",
@@ -151,7 +163,9 @@
     "10.1080/07350015.2016.1247004",
     "10.1093/restud/rdae007",
     "10.1111/j.1468-0084.2008.00542.x",
+    "10.1177/0001839212453028",
     "10.1177/00018392241236163",
+    "10.1177/00018392241238407",
     "10.1177/00018392261484887",
     "10.1177/01492063231215032",
     "10.1177/01492063241237222",
@@ -160,11 +174,14 @@
     "10.1177/1536867x0900900106",
     "10.1257/aeri.20210236",
     "10.1257/jel.20251650",
+    "10.1287/mnsc.1100.1159",
     "10.1287/mnsc.2024.07027",
     "10.1287/orsc.2024.19018",
     "10.5465/amj.2023.0548",
     "10.5465/amj.2023.4004",
     "10.5465/amj.2025.4004",
+    "10.5465/amr.1989.4308371",
+    "10.5465/amr.2009.0188",
     "10.5465/amr.2023.0317",
     "10.5465/amr.2026.0377"
   ],
