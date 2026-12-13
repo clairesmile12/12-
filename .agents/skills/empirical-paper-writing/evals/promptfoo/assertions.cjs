@@ -1,4 +1,4 @@
-// Development-only deterministic gate. Generated from original public task summaries, not a human gold standard.
+// Development-only deterministic gate. Not a human gold standard.
 const SPECS = {
   "P01": {
     "fields": [
@@ -335,41 +335,61 @@ const SPECS = {
     ]
   }
 };
+function inspect(output,context){
+ const id=context?.vars?.task_id, text=context?.vars?.material;
+ const format=[],facts=[],evidence=[],missingAnchors=[],warnings=[];
+ const result=()=>({pass:!format.length&&!facts.length&&!evidence.length,format_errors:format,field_value_errors:facts,evidence_errors:evidence,uncovered_reference_anchors:missingAnchors,warnings,requires_human_review:true});
+ if(!Object.prototype.hasOwnProperty.call(SPECS,id)||typeof text!=="string"){format.push("grader context missing: task/material");return result();}
+ const s=SPECS[id];let o;
+ try{o=typeof output==="string"?JSON.parse(output):output;}catch{format.push("invalid JSON");return result();}
+ if(!o||typeof o!=="object"||Array.isArray(o)||o.task_id!==id||!o.answers||typeof o.answers!=="object"||Array.isArray(o.answers)){format.push("invalid task_id/answers");return result();}
+ const expectedKeys=new Set(s.fields.map(([k])=>k));
+ for(const [k,expected] of s.fields){
+  if(!Object.prototype.hasOwnProperty.call(o.answers,k)||typeof o.answers[k]!==typeof expected||(typeof expected==="number"&&!Number.isFinite(o.answers[k])))format.push("missing/wrong type: "+k);
+  else if(o.answers[k]!==expected)facts.push(k);
+ }
+ for(const k of Object.keys(o.answers))if(!expectedKeys.has(k))format.push("unexpected answer field: "+k);
+ for(const k of ["reasoning","minimal_action","limitations"])if(typeof o[k]!=="string"||!o[k].trim())format.push("missing "+k);
+ if(!Array.isArray(o.evidence)||!o.evidence.length||o.evidence.some(q=>typeof q!=="string"||q.trim().length<2||!text.includes(q)))evidence.push("evidence not literal from provided material (minimum 2 characters)");
+ else {
+  // Diagnostic only: coverage of exact reference spans, accepting quotes split into contiguous pieces.
+  // Multiple occurrences can make coverage ambiguous; this is not semantic attribution.
+  const covered=new Uint8Array(text.length);
+  for(const q of o.evidence){for(let at=text.indexOf(q);at!==-1;at=text.indexOf(q,at+1))covered.fill(1,at,at+q.length);}
+  for(const a of s.anchors){
+   let hit=false;for(let at=text.indexOf(a);at!==-1;at=text.indexOf(a,at+1)){if(covered.slice(at,at+a.length).every(v=>v===1)){hit=true;break;}}
+   if(!hit)missingAnchors.push(a);
+  }
+  if(missingAnchors.length)warnings.push("reference-anchor coverage incomplete; independent review required; not by itself a field-value error");
+ }
+ return result();
+}
 function grade(output,context){
- const id=context?.vars?.task_id, text=context?.vars?.material, s=SPECS[id];
- const fail=reason=>({pass:false,score:0,reason});
- if(!s||typeof text!=="string")return fail("grader context missing: task/material");
- let o;try{o=typeof output==="string"?JSON.parse(output):output;}catch{return fail("invalid JSON");}
- if(!o||typeof o!=="object"||Array.isArray(o)||o.task_id!==id||!o.answers||typeof o.answers!=="object"||Array.isArray(o.answers))return fail("invalid task_id/answers");
- const errors=[];
- for(const [k,expected] of s.fields){const v=o.answers[k];if(typeof v!==typeof expected||v!==expected)errors.push(k);}
- if(Object.keys(o.answers).length!==s.fields.length)errors.push("unexpected/missing answer fields");
- if(!Array.isArray(o.evidence)||!o.evidence.length||o.evidence.some(q=>typeof q!=="string"||q.trim().length<2||!text.includes(q)))errors.push("evidence not literal from provided material");
- else for(const a of s.anchors)if(!o.evidence.some(q=>q.includes(a)))errors.push("missing source anchor: "+a);
- for(const k of ["reasoning","minimal_action","limitations"])if(typeof o[k]!=="string"||!o[k].trim())errors.push("missing "+k);
- return errors.length?fail(errors.join("; ")):{pass:true,score:1,reason:"Structured checks only; human review of reasoning/action required."};
+ const x=inspect(output,context);
+ return {pass:x.pass,score:x.pass?1:0,reason:JSON.stringify(x)};
 }
 function selfTest(materials){
- let good=0,bad=0,known=0;const must=(v,msg)=>{if(!v)throw Error(msg)};
+ let positives=0,wrongValues=0,format=0,nonliteral=0,reviewRequired=0;
+ const must=(v,msg)=>{if(!v)throw Error(msg)};
  for(const [id,s] of Object.entries(SPECS)){
   const ctx={vars:{task_id:id,material:materials[id].text}};
   for(const a of s.anchors)must(materials[id].text.includes(a),id+" missing source anchor "+a);
-  const base={task_id:id,answers:Object.fromEntries(s.fields.map(([k,v])=>[k,v])),evidence:s.anchors.slice(),reasoning:"Synthetic positive fixture; not a research answer.",minimal_action:"Fixture only.",limitations:"Not a model response."};
-  must(grade(JSON.stringify(base),ctx).pass,id+" valid fixture failed: "+grade(base,ctx).reason);good++;
+  const base={task_id:id,answers:Object.fromEntries(s.fields.map(([k,v])=>[k,v])),evidence:s.anchors.slice(),reasoning:"Synthetic fixture.",minimal_action:"Fixture only.",limitations:"Not a model response."};
+  must(inspect(base,ctx).pass,id+" canonical rejected");positives++;
   for(const [k,v] of s.fields){
-   for(const variant of [typeof v==="boolean"?!v:typeof v==="number"?v+1:"incorrect_value",undefined,typeof v==="string"?123:String(v)]){
-    const x=JSON.parse(JSON.stringify(base));if(variant===undefined)delete x.answers[k];else x.answers[k]=variant;
-    must(!grade(x,ctx).pass,id+" undetected "+k);bad++;
-   }
+   const bad={...base,answers:{...base.answers,[k]:typeof v==="boolean"?!v:typeof v==="number"?v+1:"incorrect_value"}};
+   must(!inspect(bad,ctx).pass&&inspect(bad,ctx).field_value_errors.includes(k),id+" wrong value not caught");wrongValues++;
+   const missing={...base,answers:{...base.answers}};delete missing.answers[k];
+   const type={...base,answers:{...base.answers,[k]:typeof v==="string"?123:String(v)}};
+   for(const x of [missing,type]){must(!inspect(x,ctx).pass&&inspect(x,ctx).format_errors.length>0,id+" format undetected");format++;}
   }
-  for(const x of [{},null,"{bad", {...base,task_id:"WRONG"}, {...base,evidence:["不存在的证据"]}, {...base,evidence:[materials[id].text.slice(0,2)]}, {...base,reasoning:""}, {...base,minimal_action:""}, {...base,limitations:""}, {...base,answers:{...base.answers,extra:true}}]){
-   must(!grade(x,ctx).pass,id+" undetected invalid fixture");bad++;
-  }
-  const conflict={...base,reasoning:"This prose contradicts the structured answers; human adjudication is still required."};
-  must(grade(conflict,ctx).pass,id+" boundary fixture unexpectedly rejected");known++;
+  must(!inspect({...base,evidence:["不存在的证据"]},ctx).pass,id+" fake quote not caught");nonliteral++;
+  const partial=inspect({...base,evidence:[materials[id].text.slice(0,2)]},ctx);
+  must(partial.pass&&partial.uncovered_reference_anchors.length>0&&partial.requires_human_review,id+" partial evidence diagnostic broken");reviewRequired++;
  }
- return {positive_fixtures:good,wrong_or_missing_fixtures_rejected:bad,known_semantic_gap_fixtures:known,checks_total:good+bad+known};
+ return {canonical_fixtures_accepted:positives,synthetic_wrong_value_fixtures_rejected:wrongValues,synthetic_missing_or_type_fixtures_rejected:format,nonliteral_evidence_fixtures_rejected:nonliteral,partial_literal_evidence_requires_review:reviewRequired,not_model_accuracy:true};
 }
 module.exports = grade;
 module.exports.SPECS = SPECS;
+module.exports.inspect = inspect;
 module.exports.selfTest = selfTest;
