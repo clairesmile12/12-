@@ -1,0 +1,323 @@
+{
+  "package_version": "0.1.0",
+  "package_version_scope": "Distribution revision only; not a claim of validated academic performance",
+  "release_date": "2026-12-14",
+  "source_repository": "https://github.com/clairesmile12/12-",
+  "source_commit": "ca8c801b564ff7f2fb428e4ced11d0edfeb63e36",
+  "source_skill_path": ".agents/skills/empirical-paper-writing",
+  "source_runtime_files_verified": 25,
+  "included_markdown_files": 23,
+  "reference_files": 22,
+  "source_files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 8435,
+      "sha256": "9d402bde443855954d96a41059e511b7c4fd69fa5aea3344d89d67d07691db80"
+    },
+    {
+      "path": "references/advanced-research-logic.md",
+      "bytes": 5987,
+      "sha256": "05257e0646181c188d67a334878d4fd60bdf61141176e5ea43a7d9883556f2c4"
+    },
+    {
+      "path": "references/journal-calibration.md",
+      "bytes": 3780,
+      "sha256": "2155bd5efa2cc750685240b586130146bc57353e34e0d76085696c2a7fb67961"
+    },
+    {
+      "path": "references/journal-examples.md",
+      "bytes": 2093,
+      "sha256": "b879734c42859fc94c5b9329546ffed24336d299e3c3bddd1fa57fbe5b89627b"
+    },
+    {
+      "path": "references/journal-profiles.md",
+      "bytes": 5142,
+      "sha256": "329763f01cd18eedacbc31277476fad73dccb836223ceec4511b2c16da045b46"
+    },
+    {
+      "path": "references/management-q1-writing-examples.md",
+      "bytes": 9025,
+      "sha256": "e0b804f8406178715757b013a07f40e94e093ac318657279dbfbf900876d6f9f"
+    },
+    {
+      "path": "references/manuscript-development.md",
+      "bytes": 4539,
+      "sha256": "251e81ec2a2e58376cdb569279d6990e06fe180c71ed98adb1db8a78fdbfee50"
+    },
+    {
+      "path": "references/method-lenses.md",
+      "bytes": 6693,
+      "sha256": "592371a732c1c3b9b4ddee8b5811cbbb7343351fb90238b44b1aaa36c5c60c55"
+    },
+    {
+      "path": "references/original-theory-generation.md",
+      "bytes": 9273,
+      "sha256": "3515831f42ad9b66584fac52df2a4c0544b75aa56377189b46576dabe4179064"
+    },
+    {
+      "path": "references/output-template.md",
+      "bytes": 3147,
+      "sha256": "3f86bc4be20d536933e26f8d631d16f2061d92dd7276e90c124c3449c7e6ecfa"
+    },
+    {
+      "path": "references/panel_research_design_checklist.md",
+      "bytes": 15069,
+      "sha256": "4dfd8467572add3b753a7ee6e6d3c9c7ccfa2ee7553c91bf7dfe8f9f2f72b48c"
+    },
+    {
+      "path": "references/response-to-reviewers.md",
+      "bytes": 6039,
+      "sha256": "424743cc460836ed6da30476427b43d4970ce507c7a84025b55939b32ec6b258"
+    },
+    {
+      "path": "references/review-calibration.md",
+      "bytes": 3060,
+      "sha256": "5f66ed5ee0e648ab294f1471d8b6da192aba0464278426e57a686412048df458"
+    },
+    {
+      "path": "references/review.md",
+      "bytes": 2870,
+      "sha256": "3031f1a1de7bc8fe85b42b4ca2556ce9e37a5424bb15641af0fdc76d8c0cded7"
+    },
+    {
+      "path": "references/revision-cost-benefit.md",
+      "bytes": 1786,
+      "sha256": "e98991b1be343017ef5b981d85e481d6f55f9b4acec07bd2cba2847df6b266c3"
+    },
+    {
+      "path": "references/source-notes.md",
+      "bytes": 4714,
+      "sha256": "36e461c7c7834c70cc35bfe1fae6a3191e4935d0dd358768688163e7847be53a"
+    },
+    {
+      "path": "references/stopping-rules.md",
+      "bytes": 2693,
+      "sha256": "0dcc30a4059baf13fadf6de32c3bd4ce5837627733638c59dc111f5e151478ff"
+    },
+    {
+      "path": "references/strategy-and-evidence-writing.md",
+      "bytes": 7758,
+      "sha256": "36792fcdc9d52191ceee1f09b5a07a9fed43424e18088cb35a702ab8412bf24e"
+    },
+    {
+      "path": "references/submission-package.md",
+      "bytes": 7491,
+      "sha256": "ebc2d7ecaa7a6dc05d6d64f005ea2a8f49eaf72164597d3df93b4c0ee6bbcc01"
+    },
+    {
+      "path": "references/theory-qualitative-synthesis.md",
+      "bytes": 11035,
+      "sha256": "61b247606dd87d31120c6c5e7e5938c3f5845ec3fe484c9a0b1fcf6e3f7de527"
+    },
+    {
+      "path": "references/transfer-and-revision.md",
+      "bytes": 2591,
+      "sha256": "6b11123e506b811b106b047acc0e75d1fc7b3111d9e16e8e741e4a5cb736e4ef"
+    },
+    {
+      "path": "references/venue-standards.md",
+      "bytes": 1573,
+      "sha256": "a4d0b924a650cc8f3abbbf5aa9504951963a77c56ead7994bfc85eacda1c8119"
+    },
+    {
+      "path": "references/writing-moves.md",
+      "bytes": 5291,
+      "sha256": "2ebe1fe9719775bfda56f735a24825d8f9e1bdf251571f7e52a2d51820a6ccfc"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "empirical-paper-writing-skill.zip",
+      "bytes": 74346,
+      "sha256": "eef91cd1cbe5ec0dd0592f06ffedd4861dc5b15b12d823264ae76691750c1ca1"
+    },
+    {
+      "path": "empirical-paper-writing-doubao.zip",
+      "bytes": 76497,
+      "sha256": "f262a9baab70e1e09f9166d29e7c4f8b5dc7554a4b6bc9814fe997a2092e624d"
+    },
+    {
+      "path": "empirical-paper-writing-chat.txt",
+      "bytes": 139421,
+      "sha256": "c7222fc7482ae8ed2c1a27e175984cecf8a25d8c46789262a62b683fffb9f4a2"
+    }
+  ],
+  "layouts": {
+    "empirical-paper-writing-skill.zip": {
+      "root": "SKILL.md",
+      "file_count": 23
+    },
+    "empirical-paper-writing-doubao.zip": {
+      "root": "plugin.json",
+      "skill_root": "skills/empirical-paper-writing",
+      "file_count": 24
+    },
+    "empirical-paper-writing-chat.txt": {
+      "modules": 23,
+      "local_links_rewritten": 67
+    }
+  },
+  "checks": {
+    "source_runtime_manifest": "pass",
+    "source_markdown_links_and_anchors": "pass",
+    "zip_crc": "pass",
+    "source_markdown_exact_bytes_in_both_archives": "pass",
+    "chat_all_modules_present_once": "pass",
+    "chat_external_urls_unchanged": "pass",
+    "chat_no_local_markdown_links": "pass"
+  },
+  "chat_modules": [
+    {
+      "module": "M00",
+      "source_path": "SKILL.md",
+      "source_sha256": "9d402bde443855954d96a41059e511b7c4fd69fa5aea3344d89d67d07691db80",
+      "merged_body_sha256": "35ad32f9313b7dda14863debf6d774fdc94b33286c4e853567d71cfd28bb4fcc"
+    },
+    {
+      "module": "M01",
+      "source_path": "references/advanced-research-logic.md",
+      "source_sha256": "05257e0646181c188d67a334878d4fd60bdf61141176e5ea43a7d9883556f2c4",
+      "merged_body_sha256": "0852816cc0fdf85b1c9ecf657235976cb9c823135019f155fc64ad5b3c4ec679"
+    },
+    {
+      "module": "M02",
+      "source_path": "references/journal-calibration.md",
+      "source_sha256": "2155bd5efa2cc750685240b586130146bc57353e34e0d76085696c2a7fb67961",
+      "merged_body_sha256": "2155bd5efa2cc750685240b586130146bc57353e34e0d76085696c2a7fb67961"
+    },
+    {
+      "module": "M03",
+      "source_path": "references/journal-examples.md",
+      "source_sha256": "b879734c42859fc94c5b9329546ffed24336d299e3c3bddd1fa57fbe5b89627b",
+      "merged_body_sha256": "b879734c42859fc94c5b9329546ffed24336d299e3c3bddd1fa57fbe5b89627b"
+    },
+    {
+      "module": "M04",
+      "source_path": "references/journal-profiles.md",
+      "source_sha256": "329763f01cd18eedacbc31277476fad73dccb836223ceec4511b2c16da045b46",
+      "merged_body_sha256": "ba662c42ba2938e6136b087ac19fc2eccb2513bbeedb72bcd4b419d3ac759bca"
+    },
+    {
+      "module": "M05",
+      "source_path": "references/management-q1-writing-examples.md",
+      "source_sha256": "e0b804f8406178715757b013a07f40e94e093ac318657279dbfbf900876d6f9f",
+      "merged_body_sha256": "e0b804f8406178715757b013a07f40e94e093ac318657279dbfbf900876d6f9f"
+    },
+    {
+      "module": "M06",
+      "source_path": "references/manuscript-development.md",
+      "source_sha256": "251e81ec2a2e58376cdb569279d6990e06fe180c71ed98adb1db8a78fdbfee50",
+      "merged_body_sha256": "6701ca52e3aa903396a9f3ad794971632c0bb47c6dd9da7b35b945b36c1c5d56"
+    },
+    {
+      "module": "M07",
+      "source_path": "references/method-lenses.md",
+      "source_sha256": "592371a732c1c3b9b4ddee8b5811cbbb7343351fb90238b44b1aaa36c5c60c55",
+      "merged_body_sha256": "3bddaec1b7cea624fa50838f5ce98a35b0fe2cba8af3200099e48fc1ff0d8d70"
+    },
+    {
+      "module": "M08",
+      "source_path": "references/original-theory-generation.md",
+      "source_sha256": "3515831f42ad9b66584fac52df2a4c0544b75aa56377189b46576dabe4179064",
+      "merged_body_sha256": "3c3b57701a720e9ab68ff8d91a385a455b64120041f286c42fee84f976de0d60"
+    },
+    {
+      "module": "M09",
+      "source_path": "references/output-template.md",
+      "source_sha256": "3f86bc4be20d536933e26f8d631d16f2061d92dd7276e90c124c3449c7e6ecfa",
+      "merged_body_sha256": "de1ea62cd27d850910fb5ef72b6180a4fdeedea63c07c2f191e0b25470a12aaf"
+    },
+    {
+      "module": "M10",
+      "source_path": "references/panel_research_design_checklist.md",
+      "source_sha256": "4dfd8467572add3b753a7ee6e6d3c9c7ccfa2ee7553c91bf7dfe8f9f2f72b48c",
+      "merged_body_sha256": "0d24aeacbc1b0b366643fff411f05458f6cff5d3c46e0383e2d00212996c9734"
+    },
+    {
+      "module": "M11",
+      "source_path": "references/response-to-reviewers.md",
+      "source_sha256": "424743cc460836ed6da30476427b43d4970ce507c7a84025b55939b32ec6b258",
+      "merged_body_sha256": "789b4d1d16070157fb56bede28d2733d4ed812a39526a19750e90cd189ac4fa8"
+    },
+    {
+      "module": "M12",
+      "source_path": "references/review-calibration.md",
+      "source_sha256": "5f66ed5ee0e648ab294f1471d8b6da192aba0464278426e57a686412048df458",
+      "merged_body_sha256": "5f66ed5ee0e648ab294f1471d8b6da192aba0464278426e57a686412048df458"
+    },
+    {
+      "module": "M13",
+      "source_path": "references/review.md",
+      "source_sha256": "3031f1a1de7bc8fe85b42b4ca2556ce9e37a5424bb15641af0fdc76d8c0cded7",
+      "merged_body_sha256": "3c2e4ba6e10cb934e6873ca4ab2d58098df1d34eb34b1da30478d6838bfc608c"
+    },
+    {
+      "module": "M14",
+      "source_path": "references/revision-cost-benefit.md",
+      "source_sha256": "e98991b1be343017ef5b981d85e481d6f55f9b4acec07bd2cba2847df6b266c3",
+      "merged_body_sha256": "e98991b1be343017ef5b981d85e481d6f55f9b4acec07bd2cba2847df6b266c3"
+    },
+    {
+      "module": "M15",
+      "source_path": "references/source-notes.md",
+      "source_sha256": "36e461c7c7834c70cc35bfe1fae6a3191e4935d0dd358768688163e7847be53a",
+      "merged_body_sha256": "36e461c7c7834c70cc35bfe1fae6a3191e4935d0dd358768688163e7847be53a"
+    },
+    {
+      "module": "M16",
+      "source_path": "references/stopping-rules.md",
+      "source_sha256": "0dcc30a4059baf13fadf6de32c3bd4ce5837627733638c59dc111f5e151478ff",
+      "merged_body_sha256": "0dcc30a4059baf13fadf6de32c3bd4ce5837627733638c59dc111f5e151478ff"
+    },
+    {
+      "module": "M17",
+      "source_path": "references/strategy-and-evidence-writing.md",
+      "source_sha256": "36792fcdc9d52191ceee1f09b5a07a9fed43424e18088cb35a702ab8412bf24e",
+      "merged_body_sha256": "c057dee70e55797d4bef6123652c20a6b837375dafbe0879c5364ad04d3ce44c"
+    },
+    {
+      "module": "M18",
+      "source_path": "references/submission-package.md",
+      "source_sha256": "ebc2d7ecaa7a6dc05d6d64f005ea2a8f49eaf72164597d3df93b4c0ee6bbcc01",
+      "merged_body_sha256": "c5cd49299c2a2721d76bc5a7f7036475e22ee004eb21592ceb78e5ea2a0cc1fe"
+    },
+    {
+      "module": "M19",
+      "source_path": "references/theory-qualitative-synthesis.md",
+      "source_sha256": "61b247606dd87d31120c6c5e7e5938c3f5845ec3fe484c9a0b1fcf6e3f7de527",
+      "merged_body_sha256": "a1190df320de8efce08abe44bd8aae6a346d09c84f884235b0e91b0ba97699c2"
+    },
+    {
+      "module": "M20",
+      "source_path": "references/transfer-and-revision.md",
+      "source_sha256": "6b11123e506b811b106b047acc0e75d1fc7b3111d9e16e8e741e4a5cb736e4ef",
+      "merged_body_sha256": "6b11123e506b811b106b047acc0e75d1fc7b3111d9e16e8e741e4a5cb736e4ef"
+    },
+    {
+      "module": "M21",
+      "source_path": "references/venue-standards.md",
+      "source_sha256": "a4d0b924a650cc8f3abbbf5aa9504951963a77c56ead7994bfc85eacda1c8119",
+      "merged_body_sha256": "a4d0b924a650cc8f3abbbf5aa9504951963a77c56ead7994bfc85eacda1c8119"
+    },
+    {
+      "module": "M22",
+      "source_path": "references/writing-moves.md",
+      "source_sha256": "2ebe1fe9719775bfda56f735a24825d8f9e1bdf251571f7e52a2d51820a6ccfc",
+      "merged_body_sha256": "a89aee0dbbedbea990860911b30f89d387b5b70cff0080ec600a8f72b90838ae"
+    }
+  ],
+  "excluded": [
+    "evals/",
+    "agents/openai.yaml",
+    "assets/icon.svg",
+    "maintenance/",
+    "caches",
+    "old distributions"
+  ],
+  "limitations": [
+    "Prepared from official package documentation; no installation on a user's Doubao, TRAE or Coze account was performed.",
+    "The Doubao archive is a standard-protocol personal-plugin project payload, not the standalone enterprise/store Skill upload format.",
+    "The personal-plugin setup requires the user's official CLI/account flow and its generated project.json; no account IDs or credentials are packaged.",
+    "The TXT is task material, not proof of persistent installation, full retrieval, independent blind validation or publication readiness."
+  ]
+}
