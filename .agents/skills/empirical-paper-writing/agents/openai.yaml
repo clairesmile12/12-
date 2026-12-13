@@ -1,9 +1,10 @@
 interface:
-  display_name: 经营学顶刊论文写作
-  short_description: 从顶刊精读、选题和实证设计到中英文写作、博士论文审查与投稿
-  default_prompt: 请用 $empirical-paper-writing 根据我的研究目标和现有材料，完成本阶段的经营学论文写作或审阅，明确证据边界。
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
+  display_name: "经营学顶刊论文写作"
+  short_description: "从零选题、理论与实证设计，到中英文成稿、审稿回复和投稿文件准备"
+  default_prompt: "请用 $empirical-paper-writing 从我的研究目标和现有条件出发，完成当前阶段的选题、写作、返修或投稿材料准备，并区分已核查证据与待办事项。"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+
 policy:
   products:
   - chatgpt

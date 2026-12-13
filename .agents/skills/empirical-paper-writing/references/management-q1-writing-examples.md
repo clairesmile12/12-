@@ -1,7 +1,6 @@
-# 管理学 Q1 范文与写作动作
+# 管理学范文与写作动作
 
-2026年12月13日查阅。按公开期刊档案的 2026 版 JCR Management 类别核对，AMJ、AMR 和 JIBS 为 Q1，均列为 SSCI。用下列范文学习不同类型的论文如何构造证据与解释。判断特定期刊的要求时查当期作者指南。
-[AMJ 分区](https://www.peeref.com/en/journals/11306/academy-of-management-journal) · [AMR 分区](https://www.peeref.com/journals/11309/academy-of-management-review) · [JIBS 分区](https://www.peeref.com/journals/11348/journal-of-international-business-studies)
+2026年12月13日的阅读记录。用下列范文学习不同类型的论文如何构造证据与解释。判断特定期刊的要求时查当期作者指南；期刊声望不替代原文证据。
 
 ## 组织过程：为什么解决一次问题会带来下一个问题
 
@@ -66,3 +65,4 @@ Oh, Rivera & Oetzel, *Adapting to the New Abnormal: Multinational Corporations�
 2. 调节段能否说明条件改变哪一步推理，能否产生彼此可区分的预测。把理论命题、观察性关联和验证结果分别用相应证据表述。
 3. 结果段优先交代比较单位、估计样本、系数口径与不确定性。对计数模型给出有意义的预测数量或比率。在经验支持范围内解释交互项。
 4. 期刊范文用于解决一项明确的写作难题。比较同刊多篇后才概括该样本内的写法。以上范文的读法互补，各自的论证方式需与待修改稿件的证据相匹配。
+

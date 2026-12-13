@@ -1,6 +1,6 @@
 # 经营学范文索引
 
-从问题选阅读角度。AMJ 追问理论解释改变了什么，SMJ 追问战略选择和竞争条件，JIBS 追问跨境差异为何必要，Management Science 追问设计能区分哪些解释，Organization Science 追问组织机制怎样运作。这些是编辑提示，非期刊政策。Management Science 本分支候选新例见文末；SMJ、Organization Science、ASQ、JOM 与 ORM 新例见文末。来源按作者回查 journal-examples.md 前四例与 management-q1-writing-examples.md 后七例。以下为已有笔记的分析性重构，竞争解释列是待查项，不代表原文已排除。未核处回原文，勿用索引直接引证。
+从问题选阅读角度。AMJ 追问理论解释改变了什么，SMJ 追问战略选择和竞争条件，JIBS 追问跨境差异为何必要，Management Science 追问设计能区分哪些解释，Organization Science 追问组织机制怎样运作。这些是编辑提示，非期刊政策。来源按作者回查[基础范文](journal-examples.md)与[管理学范文](management-q1-writing-examples.md)，或按下方 A、T、W、E 稳定编号查找具体动作。以下为已有笔记的分析性重构，竞争解释列是待查项，不代表原文已排除。未核处回原文，勿用索引直接引证。
 
 |案例|问题|缺口|机制线索|竞争解释与核查|数据与识别|兑现范围|可迁移|勿照搬|
 |---|---|---|---|---|---|---|---|---|
@@ -16,38 +16,39 @@
 |Kumar JIBS|经验如何跨境作用|层级匹配|经验联系知识利用|查专利归属|企业国家年计数|表2两类结果|说明聚合|子公司层推论|
 |Liu JIBS|监管如何影响后续进入|市场顺序|渗透联系后续进入|查产品选择|监管前后比较|表2–3分步关系|跨表衔接|序列即中介|
 
-## 本轮新增的补缺索引（2026-12-13）
+## A 系列：研究逻辑
 
-详见[高引与新近范文](advanced-research-logic.md)，以下四例与前11例 DOI 不重合。只用于对应的研究难题。
+详见[研究逻辑范文](advanced-research-logic.md)。按 DOI 和写作动作去重，只用于对应的研究难题。
 
 |案例|新增动作|使用边界|
 |---|---|---|
-|Pillai 等 SMJ 2026|A01：PEEBI，探索发现后的解释比较与选择|不把事后推理当独立验证|
-|Doshi 等 SMJ 2025|A02：稳定性、评价准则与真实有效性分离|一致不等于正确|
-|Alekseeva 等 SMJ 2026|A03：比例、原始数量和构成的联合解读|不由占比倒推绝对量|
-|Öztürk 等 RMS 2024|A04：以研究目标设计可追溯检索及知识关系|不以引文网络代替原文查新|
+|Pillai 等 SMJ 2026|[A01](advanced-research-logic.md#a01)：PEEBI，探索发现后的解释比较与选择|不把事后推理当独立验证|
+|Doshi 等 SMJ 2025|[A02](advanced-research-logic.md#a02)：稳定性、评价准则与真实有效性分离|一致不等于正确|
+|Alekseeva 等 SMJ 2026|[A03](advanced-research-logic.md#a03)：比例、原始数量和构成的联合解读|不由占比倒推绝对量|
+|Öztürk 等 RMS 2024|[A04](advanced-research-logic.md#a04)：以研究目标设计可追溯检索及知识关系|不以引文网络代替原文查新|
 
-## 理论、定性与综述补缺（2026-12-13）
+## T 系列：理论、定性与综述
 
-详见[六篇新范文](theory-qualitative-synthesis.md)，不与前15例重合。此处为具体动作索引，不概括整刊风格。
+详见[理论、定性与证据综合范文](theory-qualitative-synthesis.md)。此处为具体动作索引，不概括整刊风格。
 
 |案例|新增能力|适用边界|
 |---|---|---|
-|Carton, Organization Science 2025|T01 理论品质的取舍与解释目标|不追求所有理论品质同时最大化|
-|Cameron, ASQ 2024|T02 从经验资料、编码重组到理论关系|不套固定编码程序|
-|Elmholdt 等, ORM 2026|T03 访谈取样与停止决策|不设通用最低访谈数|
-|Blagoev 等, JOM 2024|T04 时间作为理论视角|不等同统计滞后|
-|Bauer 等, JOM 2025|T05 用证据综合更新理论框架|不以相关合并证明因果|
-|Simsek 等, JOM 2025|T06 综述目的、类型、设计与执行匹配|不强制背景综述套系统模板|
+|Carton, Organization Science 2025|[T01](theory-qualitative-synthesis.md#t01) 理论品质的取舍与解释目标|不追求所有理论品质同时最大化|
+|Cameron, ASQ 2024|[T02](theory-qualitative-synthesis.md#t02) 从经验资料、编码重组到理论关系|不套固定编码程序|
+|Elmholdt 等, ORM 2026|[T03](theory-qualitative-synthesis.md#t03) 访谈取样与停止决策|不设通用最低访谈数|
+|Blagoev 等, JOM 2024|[T04](theory-qualitative-synthesis.md#t04) 时间作为理论视角|不等同统计滞后|
+|Bauer 等, JOM 2025|[T05](theory-qualitative-synthesis.md#t05) 用证据综合更新理论框架|不以相关合并证明因果|
+|Simsek 等, JOM 2025|[T06](theory-qualitative-synthesis.md#t06) 综述目的、类型、设计与执行匹配|不强制背景综述套系统模板|
 
-## 候选分支：2026 战略理论与实证写作补缺
+## W 系列：理论条件与证据叙事
 
-[研习记录](strategy-and-evidence-writing.md)（独立候选分支，未独立验收）新增三个 DOI，不替代原有21例。
+[研习记录](strategy-and-evidence-writing.md)按 DOI 和既有写作动作去重；迁移建议尚未完成独立验收。
 
 |案例|候选动作|使用边界|
 |---|---|---|
-|Denrell 等 SMJ 2026|W01 基准理论与关键假设的反事实比较|计算结果不等于现实组织因果效果|
-|Cowgill 等 Management Science 2026|W02 理论预测与结果逐项兑现|保留不一致与不精确证据|
-|Lane 等 SMJ 2026|W03 定量结果与定性资料按观察单元衔接|配对与评论不证明因果中介|
+|Denrell 等 SMJ 2026|[W01](strategy-and-evidence-writing.md#w01) 基准理论与关键假设的反事实比较|计算结果不等于现实组织因果效果|
+|Cowgill 等 Management Science 2026|[W02](strategy-and-evidence-writing.md#w02) 理论预测与结果逐项兑现|保留不一致与不精确证据|
+|Lane 等 SMJ 2026|[W03](strategy-and-evidence-writing.md#w03) 定量结果与定性资料按观察单元衔接|配对与评论不证明因果中介|
 
-另有两篇 AMJ 编辑指导作为写作与多方法设计参考，非新增实证范文。
+[E01 AMJ 编辑指导](strategy-and-evidence-writing.md#e01)作为写作与多方法设计参考，不作为实证范文。
+
