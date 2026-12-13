@@ -69,6 +69,6 @@ T01–T06 是按需调用的思维动作，不是每篇论文六项必检、统�
 
 ## 下一轮候选（未收录为已学习范文）
 
-- Roberson & Thompson, *Taking a Note from Music: Conceptual Sampling and the Creative Logic of Theory Development*, AMR，2026-10-20，[DOI](https://doi.org/10.5465/amr.2026.0377)。当前仅摘要可读，待全文核实概念转化过程，不能将摘要当完整理论写作规则。
-- van den Broek & Levina, *In Pursuit of Ideal Data: Epistemic Enchantment and the Unintended Consequences of Datafying for Artificial Intelligence*, ASQ，2026-10-01，[当期目录](https://journals.sagepub.com/toc/ASQ/current)。待全文精读与功能去重。
+- Roberson & Thompson, *Taking a Note from Music: Conceptual Sampling and the Creative Logic of Theory Development*, AMR，2026-10-20，[DOI](https://doi.org/10.5465/amr.2026.0377)。2026-12-13复核：出版社摘要与目录确认三类概念转化，但合法可读全文尚未取得。与 T01/T02 及原创理论生成流程可能有重叠；新增机制及适用条件尚不能核实，继续列候选，不纳入运行规则。
+- van den Broek & Levina, *In Pursuit of Ideal Data: Epistemic Enchantment and the Unintended Consequences of Datafying for Artificial Intelligence*, ASQ，2026-10-01，[正式 DOI](https://doi.org/10.1177/00018392261484887)，[大学存档](https://wrap.warwick.ac.uk/id/eprint/202261/)。2026-12-13复核已获得可见 Findings 与 Discussion：数据用途扩张产生新增采集要求的反馈机制值得进一步核查，与 T02/T04 的过程抽象、时间视角已有交集。尚未完成全文逐段核验及功能去重；暂用公开事实构成 R03 开发任务，不把论文原结论当新的独立理论成果，不计入已学范文。若后续纳入，优先作为既有动作的边界案例而非新规则。
 - 下一轮优先补跨层理论及混合方法的完整研究实例，并找 Management Science 未收录的研究设计范文；不以候选篇数充当已学习篇数。
