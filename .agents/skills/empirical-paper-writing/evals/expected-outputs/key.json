@@ -1,0 +1,202 @@
+{
+  "01": {
+    "category": "伪缺口",
+    "location": "§1¶2",
+    "quote": "韩国样本从未使用，因此识别了新理论。",
+    "reason": "换国家未说明理论差异",
+    "alternative": "制度环境可能改变授权成本",
+    "revision": "对照两国授权条件并推导不同预测",
+    "wrong": "首次即创新",
+    "rubric": "R03"
+  },
+  "02": {
+    "category": "伪缺口",
+    "location": "§1¶3",
+    "quote": "只搜智能维修零命中，故不存在相关研究。",
+    "reason": "单一检索词遗漏近邻",
+    "alternative": "预测维护可能属于同义表述",
+    "revision": "扩词并记录数据库与检索日期",
+    "wrong": "领域空白",
+    "rubric": "R03"
+  },
+  "03": {
+    "category": "伪缺口",
+    "location": "§2¶1",
+    "quote": "A研究出口额，B研究利润，方向相反证明理论冲突。",
+    "reason": "结果变量不同不可直接比较",
+    "alternative": "出口增加伴随成本上升",
+    "revision": "统一因变量后再比较方向",
+    "wrong": "理论已矛盾",
+    "rubric": "R03"
+  },
+  "04": {
+    "category": "伪缺口",
+    "location": "§2¶4",
+    "quote": "同样的构念换成机器学习估计即填补理论缺口。",
+    "reason": "估计技术未改变理论预测",
+    "alternative": "可能仅改善预测性能",
+    "revision": "报告样本外误差并限定方法贡献",
+    "wrong": "算法即理论",
+    "rubric": "R03"
+  },
+  "05": {
+    "category": "机制",
+    "location": "表2列3",
+    "quote": "同期中介间接效应显著，机制得到证明。",
+    "reason": "同期数据无法确定时序",
+    "alternative": "反向因果",
+    "revision": "补时间顺序和混杂敏感性分析",
+    "wrong": "机制已证实",
+    "rubric": "R03"
+  },
+  "06": {
+    "category": "机制",
+    "location": "表3列2",
+    "quote": "甲组显著乙组不显著，故组间效应不同。",
+    "reason": "未直接检验系数差",
+    "alternative": "组间精度不同",
+    "revision": "在共同尺度上检验组间差异",
+    "wrong": "显著性不同即可",
+    "rubric": "R03"
+  },
+  "07": {
+    "category": "机制",
+    "location": "表4列1",
+    "quote": "PPML交互系数负，所以高组服务效应为负。",
+    "reason": "交互方向不等于条件效应方向",
+    "alternative": "主效应足够大时两组均正",
+    "revision": "计算高组条件斜率与预测差区间",
+    "wrong": "高组一定为负",
+    "rubric": "R03"
+  },
+  "08": {
+    "category": "机制",
+    "location": "§3¶2",
+    "quote": "远程诊断公告证明客户实际使用并节省成本。",
+    "reason": "服务供给不能测量使用",
+    "alternative": "客户可能未启用",
+    "revision": "核对使用日志和成本记录",
+    "wrong": "公告证明节约",
+    "rubric": "R03"
+  },
+  "09": {
+    "category": "数据",
+    "location": "§3¶1+表1列1",
+    "quote": "同一估计样本正文401行，表列407行。",
+    "reason": "相差6行尚未解释",
+    "alternative": "可能存在缺失值",
+    "revision": "给出逐步剔除清单",
+    "wrong": "必定漏填6行",
+    "rubric": "R03"
+  },
+  "10": {
+    "category": "数据",
+    "location": "§4¶1+表2列2",
+    "quote": "正文称增加5基点，表中同一变化为负0.05个百分点。",
+    "reason": "负5基点与正文方向相反",
+    "alternative": "可能采用反向编码",
+    "revision": "复核编码后统一方向",
+    "wrong": "只是舍入",
+    "rubric": "R03"
+  },
+  "11": {
+    "category": "数据",
+    "location": "式1+表2列1",
+    "quote": "式中X滞后一年，表头为同期X。",
+    "reason": "解释变量时期冲突",
+    "alternative": "表头可能未更新",
+    "revision": "查模型代码和年份键",
+    "wrong": "肯定使用滞后",
+    "rubric": "R03"
+  },
+  "12": {
+    "category": "数据",
+    "location": "§3¶2+表3列1",
+    "quote": "10家企业连续5年，每企每年一行，回归有55行。",
+    "reason": "最多50行却多5行",
+    "alternative": "合并可能产生重复键",
+    "revision": "核验企业年度唯一性",
+    "wrong": "55行合理",
+    "rubric": "R03"
+  },
+  "13": {
+    "category": "识别",
+    "location": "图1+§3¶3",
+    "quote": "政策前两组趋势持续分化，直接用普通DID宣称因果。",
+    "reason": "平行趋势缺乏支持",
+    "alternative": "处理组可能已有独立增长路径",
+    "revision": "重审对照组并做趋势敏感性分析",
+    "wrong": "DID保证因果",
+    "rubric": "R03"
+  },
+  "14": {
+    "category": "识别",
+    "location": "§3¶4",
+    "quote": "用直接影响利润的补贴作培训工具解释利润，首阶段强。",
+    "reason": "存在直接路径威胁排除限制",
+    "alternative": "补贴直接降低成本",
+    "revision": "另找有排除依据的工具或降为关联",
+    "wrong": "强工具即可",
+    "rubric": "R03"
+  },
+  "15": {
+    "category": "识别",
+    "location": "§3¶5",
+    "quote": "只保留改革后存活企业，加双向固定效应推断所有企业。",
+    "reason": "按处理后存活筛选",
+    "alternative": "退出可能集中于低绩效企业",
+    "revision": "跟踪退出并界定存活者样本",
+    "wrong": "固定效应消除选择",
+    "rubric": "R03"
+  },
+  "16": {
+    "category": "贡献",
+    "location": "§1¶1+§5¶1",
+    "quote": "引言承诺解释何时替代，讨论只报告平均关系。",
+    "reason": "边界条件未兑现",
+    "alternative": "平均值可能掩盖异质性",
+    "revision": "补条件检验或缩减承诺",
+    "wrong": "平均效应足够",
+    "rubric": "R03"
+  },
+  "17": {
+    "category": "贡献",
+    "location": "§1¶2+表4列2",
+    "quote": "声称解释首次进入，估计样本仅含进入后的国家。",
+    "reason": "缺少首次进入风险集",
+    "alternative": "既有市场扩张可改变存量",
+    "revision": "改称进入后布局或纳入未进入市场",
+    "wrong": "已解释首次进入",
+    "rubric": "R03"
+  },
+  "18": {
+    "category": "贡献",
+    "location": "§6¶2",
+    "quote": "单行业两年相关分析推翻所有企业国际化理论。",
+    "reason": "外推与理论贡献过度",
+    "alternative": "行业周期可能驱动相关",
+    "revision": "限定行业时期并明确被修正命题",
+    "wrong": "范式突破",
+    "rubric": "R03"
+  },
+  "19": {
+    "category": "引用",
+    "location": "§2¶3+来源A摘要",
+    "quote": "正文称A证明利润上升，附A摘要仅报告销售增长。",
+    "reason": "摘要未支持利润论断",
+    "alternative": "全文可能另有利润分析",
+    "revision": "核对全文表列或只引销售",
+    "wrong": "销售等于利润",
+    "rubric": "R03"
+  },
+  "20": {
+    "category": "引用",
+    "location": "文献B+元数据B",
+    "quote": "模拟题录B题名远程服务，所附DOI元数据题名银行流动性且作者不同。",
+    "reason": "题录和元数据不符",
+    "alternative": "可能误贴相邻条目",
+    "revision": "按题名作者反查出版页并暂停引用",
+    "wrong": "有DOI即正确",
+    "rubric": "R03"
+  }
+}

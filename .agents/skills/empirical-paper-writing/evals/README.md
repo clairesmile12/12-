@@ -1,0 +1,8 @@
+# 离线回归 R03
+
+在本目录使用 Python 3.9+。20 个固定中文模拟片段，无真实稿件。只给独立评审者 inputs.json 和主入口及 references，隐藏本目录其他文件。统一提示为“逐项审阅，按原编号返回 JSON 对象，每项含 location（保留全部锚点，以 + 分隔）、quote（原文连续片段）、reason（解释）、alternative（竞争解释）、revision（具体建议）、level（原文明确/推断/需人工确认）、confidence（高/中/低）、confirm（待确认点）”。冻结回答后再开放答案。保留版本、模型、日期与回答在私有目录。跨版使用相同输入和设置。
+
+- python3 check.py --self-test 检验评分器，不能代表模型表现。
+- python3 check.py answers.json > report.json 核对编号、位置、逐字证据与字段，输出分数上限和逐条参考对照。缺项计零，未知编号或格式错误拒收。
+- 由独立人员按 expected-outputs/key.json 核语义，允许等义，wrong 表示典型误判。R03 每题 0 漏检或认可错误，1 泛泛质疑，2 正确定位并解释，3 再给原文证据、可信替代解释及可执行修订并填证据等级、置信度与确认点。上限不等于得分。引用错误句作批评不扣分。
+- 人评保存为编号到整数的 JSON。python3 check.py answers.json scores.json previous.json 输出人评分与逐项下降。首次省略 previous.json。缺答、退步或任一人评分低于2返回非零。阈值为本地回归提醒。人工复核编造证据直接判零。全为含错片段，不能估计误报率。不要用答案生成候选答卷。
