@@ -1,6 +1,6 @@
 # 经营学范文索引
 
-从问题选阅读角度。AMJ 追问理论解释改变了什么，SMJ 追问战略选择和竞争条件，JIBS 追问跨境差异为何必要，Management Science 追问设计能区分哪些解释，Organization Science 追问组织机制怎样运作。这些是编辑提示，非期刊政策。Management Science 和 Organization Science 尚无本表样例；SMJ 新例见文末。来源按作者回查 journal-examples.md 前四例与 management-q1-writing-examples.md 后七例。以下为已有笔记的分析性重构，竞争解释列是待查项，不代表原文已排除。未核处回原文，勿用索引直接引证。
+从问题选阅读角度。AMJ 追问理论解释改变了什么，SMJ 追问战略选择和竞争条件，JIBS 追问跨境差异为何必要，Management Science 追问设计能区分哪些解释，Organization Science 追问组织机制怎样运作。这些是编辑提示，非期刊政策。Management Science 尚无本表样例；SMJ、Organization Science、ASQ、JOM 与 ORM 新例见文末。来源按作者回查 journal-examples.md 前四例与 management-q1-writing-examples.md 后七例。以下为已有笔记的分析性重构，竞争解释列是待查项，不代表原文已排除。未核处回原文，勿用索引直接引证。
 
 |案例|问题|缺口|机制线索|竞争解释与核查|数据与识别|兑现范围|可迁移|勿照搬|
 |---|---|---|---|---|---|---|---|---|
@@ -26,3 +26,16 @@
 |Doshi 等 SMJ 2025|A02：稳定性、评价准则与真实有效性分离|一致不等于正确|
 |Alekseeva 等 SMJ 2026|A03：比例、原始数量和构成的联合解读|不由占比倒推绝对量|
 |Öztürk 等 RMS 2024|A04：以研究目标设计可追溯检索及知识关系|不以引文网络代替原文查新|
+
+## 理论、定性与综述补缺（2026-12-13）
+
+详见[六篇新范文](theory-qualitative-synthesis.md)，不与前15例重合。此处为具体动作索引，不概括整刊风格。
+
+|案例|新增能力|适用边界|
+|---|---|---|
+|Carton, Organization Science 2025|T01 理论品质的取舍与解释目标|不追求所有理论品质同时最大化|
+|Cameron, ASQ 2024|T02 从经验资料、编码重组到理论关系|不套固定编码程序|
+|Elmholdt 等, ORM 2026|T03 访谈取样与停止决策|不设通用最低访谈数|
+|Blagoev 等, JOM 2024|T04 时间作为理论视角|不等同统计滞后|
+|Bauer 等, JOM 2025|T05 用证据综合更新理论框架|不以相关合并证明因果|
+|Simsek 等, JOM 2025|T06 综述目的、类型、设计与执行匹配|不强制背景综述套系统模板|
