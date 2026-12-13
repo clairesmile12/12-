@@ -8,3 +8,6 @@
 - 人评保存为编号到整数的 JSON。python3 check.py answers.json scores.json previous.json 输出人评分与逐项下降。首次省略 previous.json。缺答、退步或任一人评分低于2返回非零。阈值为本地回归提醒。人工复核编造证据直接判零。全为含错片段，不能估计误报率。不要用答案生成候选答卷。
 
 另见[反向测试计划草案](reverse-test-plan.md)。check.py 仅检查原20题。独立的[反向评测](reverse/README.md)需结合外部标注，程序运行不构成人工验收。
+
+
+面板研究设计另设 [8 道开发题及独立评测协议](panel/README.md)。不混入原 R03 评分；公开开发题不是隐藏盲测，未进行独立验收。
