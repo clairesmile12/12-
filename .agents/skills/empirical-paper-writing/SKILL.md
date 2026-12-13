@@ -89,6 +89,6 @@ description: 经营学、国际经营和管理学实证论文的精读、选题�
 
 ## 写作与研究设计参考
 
-- 用[顶刊范例](references/journal-examples.md)学习研究设计怎样跨题目迁移。用[管理学 Q1 范文与写作动作](references/management-q1-writing-examples.md)查组织过程、理论命题与面板交互项的实例。
+- 用[顶刊范例](references/journal-examples.md)学习研究设计怎样跨题目迁移。用[管理学 Q1 范文与写作动作](references/management-q1-writing-examples.md)查组织过程、理论命题与面板交互项的实例。修改国际经营论文的引言、年报编码、观测单位或跨表解释时，从该文件选最相关的一例，按当前数据能支持的范围改写。
 - 用[成稿与审阅指南](references/manuscript-development.md)完成选题预检、逐节成稿与投稿前核对。机制证据薄弱时先比较可区分的预测，再决定补证或收窄结论。
 - 搜集新范文时，以正式发表 DOI 归并线上首发、卷期版与作者稿。先查已收录的范文及其作用，再补能教一种不同写作动作的新文。指定 SSCI 一区时，记录 SSCI 收录、JCR 年份与学科类别，并将这些资料与论文的发表年份分别说明。
