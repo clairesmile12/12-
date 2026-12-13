@@ -1,6 +1,6 @@
 # 经营学范文索引
 
-从问题选阅读角度。AMJ 追问理论解释改变了什么，SMJ 追问战略选择和竞争条件，JIBS 追问跨境差异为何必要，Management Science 追问设计能区分哪些解释，Organization Science 追问组织机制怎样运作。这些是编辑提示，非期刊政策。Management Science 尚无本表样例；SMJ、Organization Science、ASQ、JOM 与 ORM 新例见文末。来源按作者回查 journal-examples.md 前四例与 management-q1-writing-examples.md 后七例。以下为已有笔记的分析性重构，竞争解释列是待查项，不代表原文已排除。未核处回原文，勿用索引直接引证。
+从问题选阅读角度。AMJ 追问理论解释改变了什么，SMJ 追问战略选择和竞争条件，JIBS 追问跨境差异为何必要，Management Science 追问设计能区分哪些解释，Organization Science 追问组织机制怎样运作。这些是编辑提示，非期刊政策。Management Science 本分支候选新例见文末；SMJ、Organization Science、ASQ、JOM 与 ORM 新例见文末。来源按作者回查 journal-examples.md 前四例与 management-q1-writing-examples.md 后七例。以下为已有笔记的分析性重构，竞争解释列是待查项，不代表原文已排除。未核处回原文，勿用索引直接引证。
 
 |案例|问题|缺口|机制线索|竞争解释与核查|数据与识别|兑现范围|可迁移|勿照搬|
 |---|---|---|---|---|---|---|---|---|
@@ -39,3 +39,15 @@
 |Blagoev 等, JOM 2024|T04 时间作为理论视角|不等同统计滞后|
 |Bauer 等, JOM 2025|T05 用证据综合更新理论框架|不以相关合并证明因果|
 |Simsek 等, JOM 2025|T06 综述目的、类型、设计与执行匹配|不强制背景综述套系统模板|
+
+## 候选分支：2026 战略理论与实证写作补缺
+
+[研习记录](strategy-and-evidence-writing.md)（独立候选分支，未独立验收）新增三个 DOI，不替代原有21例。
+
+|案例|候选动作|使用边界|
+|---|---|---|
+|Denrell 等 SMJ 2026|W01 基准理论与关键假设的反事实比较|计算结果不等于现实组织因果效果|
+|Cowgill 等 Management Science 2026|W02 理论预测与结果逐项兑现|保留不一致与不精确证据|
+|Lane 等 SMJ 2026|W03 定量结果与定性资料按观察单元衔接|配对与评论不证明因果中介|
+
+另有两篇 AMJ 编辑指导作为写作与多方法设计参考，非新增实证范文。
