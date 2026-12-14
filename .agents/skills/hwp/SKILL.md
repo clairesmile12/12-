@@ -22,7 +22,7 @@ git submodule update --init --recursive
 2. Preserve the original. Make a working copy and edit only the requested output.
 3. Inspect page size, margins, fonts, paragraph and heading styles, section breaks, page-number schemes, tables, figures, captions, and contents before changing layout.
 4. Prefer the automation workflow for natural-language tasks and validation; use the engine API for precise, scoped edits. Avoid raw XML edits when a supported API exists.
-5. Keep the requested school's requirements as the source of truth. For a Woosong thesis, use the supplied official Woosong template/guideline and preserve the document's approved title-page and preliminary-page structure.
+5. Keep the requested school's requirements as the source of truth. For a Woosong thesis, first read the current official requirements and templates in `woosong-university-hwp/` when supplied. Preserve the document's approved title-page and preliminary-page structure.
 6. After edits, reopen and validate the output. Render or export a PDF and inspect every changed page, page breaks, table/figure placement, Roman-to-Arabic pagination, and table-of-contents page references. Report any part that could not be confirmed.
 
 ## Format and export limits
