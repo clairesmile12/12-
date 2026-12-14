@@ -1,0 +1,12 @@
+interface:
+  display_name: "HWP/HWPX论文排版"
+  short_description: "检查并按学校模板修改韩文HWP/HWPX论文"
+  default_prompt: "请用 $hwp 检查这份 HWP/HWPX 文档，并按我提供的学校模板完成指定修改，保留原件并复核页面排版。"
+
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

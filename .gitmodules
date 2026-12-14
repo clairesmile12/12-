@@ -1,0 +1,6 @@
+[submodule ".agents/skills/hwp/python-hwpx"]
+	path = .agents/skills/hwp/python-hwpx
+	url = https://github.com/airmang/python-hwpx.git
+[submodule ".agents/skills/hwp/python-hwpx-automation"]
+	path = .agents/skills/hwp/python-hwpx-automation
+	url = https://github.com/airmang/python-hwpx-automation.git
