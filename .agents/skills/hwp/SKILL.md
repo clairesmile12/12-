@@ -33,3 +33,36 @@ git submodule update --init --recursive
 - Preserve font names and layout settings from the supplied template. Do not substitute fonts or infer margins from visual appearance alone.
 - Do not claim a school requirement unless it appears in the matching official source. Separate confirmed rules from observations and recommendations.
 - Do not upload unpublished thesis content to external services. Use local document workflows unless the user explicitly authorizes another destination.
+
+## Windows setup for another Codex account
+
+First check the active Codex skills directory. Reuse a working installation when available. For a fresh installation, use Git and Python 3.10+ with venv and pip. Run in PowerShell from a writable working directory. Replace `python` with the Python executable path if needed.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+$skill = Join-Path $root 'skills/hwp'
+if (Test-Path $skill) { throw "Existing skill at $skill. Check it before reinstalling." }
+$repo = Join-Path $PWD ("hwp-source-" + [guid]::NewGuid())
+git clone --depth 1 https://github.com/clairesmile12/12-.git $repo
+if ($LASTEXITCODE) { throw 'Repository clone failed' }
+$src = Join-Path $repo '.agents/skills/hwp'
+New-Item -ItemType Directory -Force (Split-Path $skill) | Out-Null
+Copy-Item -LiteralPath $src -Destination $skill -Recurse
+$module = Join-Path $skill 'python-hwpx-automation'
+$rev = git -C $repo rev-parse HEAD:.agents/skills/hwp/python-hwpx-automation
+if ($LASTEXITCODE) { throw 'Missing submodule revision' }
+git clone --no-checkout https://github.com/airmang/python-hwpx-automation.git $module
+if ($LASTEXITCODE) { throw 'Tool clone failed' }
+git -C $module checkout --detach $rev
+if ($LASTEXITCODE) { throw 'Tool checkout failed' }
+python -m venv "$skill/.venv"
+if ($LASTEXITCODE) { throw 'Python environment creation failed' }
+$py = Join-Path $skill '.venv/Scripts/python.exe'
+& $py -m pip install $module 'python-hwpx==7.3.1'
+if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+& $py -m pip check
+& "$skill/.venv/Scripts/hwpx.exe" --version
+```
+
+Use the skill's own `.venv/Scripts/python.exe` and `.venv/Scripts/hwpx.exe` on Windows. The tested combination is python-hwpx-automation 8.3.2 and python-hwpx 7.3.1. Use `HwpxDocument.open(path)` and `doc.save(new_path)`. Check for image-only pages before text formatting. Use Hancom Viewer for read-only inspection if installed. Keep manuscripts and virtual environments outside the GitHub repository.
